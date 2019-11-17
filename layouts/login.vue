@@ -14,8 +14,6 @@
 
 <script>
 export default {
-  props: {
-    source: String
-  }
+  name: 'LoginLayout'
 }
 </script>
