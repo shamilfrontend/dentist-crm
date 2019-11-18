@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`LoginPage should match snapshot 1`] = `
+<v-card-stub loaderheight="4" tag="div" class="elevation-12">
+  <v-toolbar-stub color="primary" dark="true" tag="header" tile="true" extensionheight="48" flat="true" src="">
+    <v-toolbar-title-stub>Авторизация</v-toolbar-title-stub>
+  </v-toolbar-stub>
+  <v-card-text-stub>
+    <v-form-stub>
+      <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" label="Login" prependicon="person" loaderheight="2" clearicon="$clear" type="text" name="login"></v-text-field-stub>
+      <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" id="password" label="Password" prependicon="lock" loaderheight="2" clearicon="$clear" type="password" name="password"></v-text-field-stub>
+    </v-form-stub>
+  </v-card-text-stub>
+  <v-card-actions-stub>
+    <v-spacer-stub></v-spacer-stub>
+    <v-btn-stub color="primary" tag="button" activeclass="" type="button">Войти</v-btn-stub>
+  </v-card-actions-stub>
+</v-card-stub>
+`;
