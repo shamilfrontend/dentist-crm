@@ -14,6 +14,11 @@ describe('LoginPage', () => {
       mocks: {
         $router: {
           push: () => {}
+        },
+        $refs: {
+          form: {
+            validate: () => {}
+          }
         }
       }
     })
@@ -27,7 +32,18 @@ describe('LoginPage', () => {
     describe('handleLoginClick', () => {
       test('should call $router push', () => {
         const spy = jest.fn()
+        wrapper.vm.$refs = {
+          form: {
+            validate: () => true
+          }
+        }
         wrapper.vm.$router.push = spy
+        wrapper.setData({
+          form: {
+            email: 'aaa@aaa.ru',
+            password: '111111'
+          }
+        })
         wrapper.vm.handleLoginClick()
         expect(spy).toBeCalled()
       })

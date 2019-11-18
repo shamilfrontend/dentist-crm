@@ -1,7 +1,97 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AdminPage should match snapshot 1`] = `
-<div>
-  Admin
+<div class="admin-page">
+  <h1>Расписание</h1>
+  <v-row-stub tag="div">
+    <v-col-stub sm="12" lg="3" tag="div" class="mb-4">
+      <v-select-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="month" appendicon="$dropdown" backgroundcolor="" label="Type" loaderheight="2" clearicon="$clear" type="text" valuecomparator="function deepEqual(a, b) {
+  if (a === b) return true;
+
+  if (a instanceof Date &amp;&amp; b instanceof Date) {
+    // If the values are Date, they were convert to timestamp with getTime and compare it
+    if (a.getTime() !== b.getTime()) return false;
+  }
+
+  if (a !== Object(a) || b !== Object(b)) {
+    // If the values aren't objects, they were already checked for equality
+    return false;
+  }
+
+  var props = Object.keys(a);
+
+  if (props.length !== Object.keys(b).length) {
+    // Different number of props, don't bother to check
+    return false;
+  }
+
+  return props.every(function (p) {
+    return deepEqual(a[p], b[p]);
+  });
+}" nodatatext="$vuetify.noDataText" items="[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]" itemcolor="primary" itemdisabled="disabled" itemtext="text" itemvalue="value" menuprops="[object Object]"></v-select-stub>
+      <v-menu-stub opendelay="0" closedelay="0" contentclass="" maxwidth="auto" minwidth="290px" nudgebottom="0" nudgeleft="0" nudgeright="40" nudgetop="0" nudgewidth="0" openonclick="true" returnvalue="2019-01-12" closeonclick="true" maxheight="auto" offsety="true" origin="top left" transition="scale-transition" full-width="">
+        <v-date-picker-stub notitle="true" width="290" eventcolor="warning" firstdayofweek="0" nexticon="$next" previcon="$prev" scrollable="true" showcurrent="true" selecteditemstext="$vuetify.datePicker.itemsSelected" type="date" value="2019-01-12">
+          <v-spacer-stub></v-spacer-stub>
+          <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">
+            Cancel
+          </v-btn-stub>
+          <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">
+            OK
+          </v-btn-stub>
+        </v-date-picker-stub>
+      </v-menu-stub>
+      <!---->
+      <v-menu-stub opendelay="0" closedelay="0" contentclass="" maxwidth="auto" minwidth="290px" nudgebottom="0" nudgeleft="0" nudgeright="40" nudgetop="0" nudgewidth="0" openonclick="true" closeonclick="true" maxheight="auto" offsety="true" origin="top left" transition="scale-transition" full-width="">
+        <v-date-picker-stub notitle="true" width="290" eventcolor="warning" firstdayofweek="0" nexticon="$next" previcon="$prev" scrollable="true" showcurrent="true" selecteditemstext="$vuetify.datePicker.itemsSelected" type="date">
+          <v-spacer-stub></v-spacer-stub>
+          <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">
+            Cancel
+          </v-btn-stub>
+          <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">
+            OK
+          </v-btn-stub>
+        </v-date-picker-stub>
+      </v-menu-stub>
+      <v-select-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="0,1,2,3,4,5,6" appendicon="$dropdown" backgroundcolor="" label="Weekdays" loaderheight="2" clearicon="$clear" type="text" valuecomparator="function deepEqual(a, b) {
+  if (a === b) return true;
+
+  if (a instanceof Date &amp;&amp; b instanceof Date) {
+    // If the values are Date, they were convert to timestamp with getTime and compare it
+    if (a.getTime() !== b.getTime()) return false;
+  }
+
+  if (a !== Object(a) || b !== Object(b)) {
+    // If the values aren't objects, they were already checked for equality
+    return false;
+  }
+
+  var props = Object.keys(a);
+
+  if (props.length !== Object.keys(b).length) {
+    // Different number of props, don't bother to check
+    return false;
+  }
+
+  return props.every(function (p) {
+    return deepEqual(a[p], b[p]);
+  });
+}" nodatatext="$vuetify.noDataText" items="[object Object],[object Object],[object Object],[object Object]" itemcolor="primary" itemdisabled="disabled" itemtext="text" itemvalue="value" menuprops="[object Object]"></v-select-stub>
+      <!---->
+      <!---->
+      <!---->
+      <!---->
+    </v-col-stub>
+    <v-col-stub sm="12" lg="9" tag="div" class="pl-4">
+      <v-sheet-stub tag="div">
+        <v-btn-stub color="primary" tag="button" activeclass="" small="true" fab="true" outlined="true" type="button">
+          <v-icon-stub dark="">mdi-chevron-left</v-icon-stub>
+        </v-btn-stub>
+        <v-btn-stub color="primary" tag="button" activeclass="" small="true" fab="true" outlined="true" type="button">
+          <v-icon-stub dark="">mdi-chevron-right</v-icon-stub>
+        </v-btn-stub>
+        <v-calendar-stub color="primary" start="2019-01-12" end="2019-01-27" weekdays="0,1,2,3,4,5,6" shortweekdays="true" events="" eventstart="start" eventend="end" eventheight="20" eventcolor="secondary" eventtextcolor="white" eventname="name" eventoverlapthreshold="60" eventmore="true" eventmoretext="$vuetify.calendar.moreEvents" eventmarginbottom="1" type="month" value="2019-01-12" minweeks="1" shortmonths="true" showmonthonfirst="true" maxdays="7" shortintervals="true" intervalheight="40" intervalminutes="60" firstinterval="0" intervalcount="24" intervalstyle="function () { [native code] }" showintervallabel="function () { [native code] }"></v-calendar-stub>
+      </v-sheet-stub>
+    </v-col-stub>
+  </v-row-stub>
 </div>
 `;

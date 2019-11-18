@@ -1,50 +1,92 @@
 <template>
-  <v-card class="elevation-12">
-    <v-toolbar color="primary" dark flat>
-      <v-toolbar-title>Авторизация</v-toolbar-title>
-    </v-toolbar>
-    <v-card-text>
-      <v-form>
-        <v-text-field
-          v-model="login"
-          label="Login"
-          name="login"
-          prepend-icon="person"
-          type="text"
-        />
+  <div class="login-page">
+    <h2 class="login-page__title">Авторизация</h2>
+    <v-form ref="form" v-model="valid" class="login-page__form" lazy-validation>
+      <v-text-field
+        id="email"
+        v-model="form.email"
+        :rules="emailRules"
+        label="Email"
+        type="text"
+        required
+      />
 
-        <v-text-field
-          v-model="password"
-          id="password"
-          label="Password"
-          name="password"
-          prepend-icon="lock"
-          type="password"
-        />
-      </v-form>
-    </v-card-text>
-    <v-card-actions>
-      <v-spacer />
-      <v-btn color="primary" @click="handleLoginClick">Войти</v-btn>
-    </v-card-actions>
-  </v-card>
+      <v-text-field
+        id="password"
+        v-model="form.password"
+        :rules="passwordRules"
+        label="Пароль"
+        type="password"
+        required
+      />
+    </v-form>
+    <div class="login-page__actions">
+      <v-btn
+        @click="handleLoginClick"
+        :loading="isLoading"
+        color="primary"
+        block
+      >
+        Войти
+      </v-btn>
+    </div>
+  </div>
 </template>
 
 <script>
 export default {
+  name: 'LoginPage',
+
   layout: 'login',
 
   data() {
     return {
-      login: '',
-      password: ''
+      isLoading: false,
+      valid: true,
+      form: {
+        email: '',
+        password: ''
+      },
+      emailRules: [
+        (value) => !!value || 'Поле Email не должно быть пустым',
+        (value) => /.+@.+\..+/.test(value) || 'Введен неверный E-mail'
+      ],
+      passwordRules: [(value) => !!value || 'Поле Пароль не должно быть пустым']
     }
   },
 
   methods: {
     handleLoginClick() {
-      this.$router.push('/admin')
+      if (!this.$refs.form.validate()) return
+      if (!Object.values(this.form).every(Boolean)) return
+      this.isLoading = true
+      this.$router.push('/admin', () => {
+        this.isLoading = false
+      })
     }
   }
 }
 </script>
+
+<style lang="scss" scoped>
+$padding-indent: 15px;
+
+.login-page {
+  background-color: #424242;
+  color: #fff;
+
+  &__title {
+    margin: 0;
+    padding: $padding-indent;
+    text-align: center;
+  }
+
+  &__form {
+    padding: $padding-indent;
+  }
+
+  &__actions {
+    padding: $padding-indent;
+  }
+}
+</style>
