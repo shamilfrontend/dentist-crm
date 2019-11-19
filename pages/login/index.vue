@@ -1,6 +1,5 @@
 <template>
   <div class="login-page">
-    <h2 class="login-page__title">Авторизация</h2>
     <v-form ref="form" v-model="valid" class="login-page__form" lazy-validation>
       <v-text-field
         id="email"
@@ -37,7 +36,7 @@
 export default {
   name: 'LoginPage',
 
-  layout: 'login',
+  layout: 'empty',
 
   data() {
     return {
@@ -74,12 +73,6 @@ $padding-indent: 15px;
 .login-page {
   background-color: #424242;
   color: #fff;
-
-  &__title {
-    margin: 0;
-    padding: $padding-indent;
-    text-align: center;
-  }
 
   &__form {
     padding: $padding-indent;
