@@ -35,29 +35,19 @@
     >
       <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
       <v-toolbar-title style="width: 300px" class="ml-0 pl-4">
-        <span class="hidden-sm-and-down">Google Contacts</span>
+        <span class="hidden-sm-and-down">Dentist Stalsk CRM</span>
       </v-toolbar-title>
       <v-text-field
         flat
         solo-inverted
         hide-details
         prepend-inner-icon="mdi-magnify"
-        label="Search"
+        label="Поиск..."
         class="hidden-sm-and-down"
       />
       <v-spacer />
-      <v-btn icon>
-        <v-icon>mdi-apps</v-icon>
-      </v-btn>
-      <v-btn icon>
-        <v-icon>mdi-bell</v-icon>
-      </v-btn>
-      <v-btn icon large>
-        <v-avatar size="32px" item>
-          <v-img
-            src="https://cdn.vuetifyjs.com/images/logos/logo.svg"
-            alt="Vuetify"
-        /></v-avatar>
+      <v-btn @click="handleLogoutClick" icon>
+        <v-icon>mdi-logout</v-icon>
       </v-btn>
     </v-app-bar>
 
@@ -123,6 +113,8 @@
 
 <script>
 export default {
+  name: 'AdminLayout',
+
   data: () => ({
     dialog: false,
     drawer: null,
@@ -136,6 +128,12 @@ export default {
       { icon: 'mdi-message', text: 'Отзывы', link: '/admin/reviews' },
       { icon: 'mdi-settings', text: 'Настройки', link: '/admin/settings' }
     ]
-  })
+  }),
+
+  methods: {
+    handleLogoutClick() {
+      this.$router.push('/login')
+    }
+  }
 }
 </script>

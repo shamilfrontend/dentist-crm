@@ -1,0 +1,45 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`LoginPage should match snapshot 1`] = `
+<div class="login-page">
+  <v-form-stub lazyvalidation="true" value="true" class="login-page__form">
+    <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
+        /* istanbul ignore next */
+        cov_12gmdwc1tz.f[1]++;
+        cov_12gmdwc1tz.s[4]++;
+        return (
+          /* istanbul ignore next */
+          (cov_12gmdwc1tz.b[0][0]++, !!value) ||
+          /* istanbul ignore next */
+          (cov_12gmdwc1tz.b[0][1]++, 'Поле Email не должно быть пустым')
+        );
+      },value => {
+        /* istanbul ignore next */
+        cov_12gmdwc1tz.f[2]++;
+        cov_12gmdwc1tz.s[5]++;
+        return (
+          /* istanbul ignore next */
+          (cov_12gmdwc1tz.b[1][0]++, /.+@.+\\..+/.test(value)) ||
+          /* istanbul ignore next */
+          (cov_12gmdwc1tz.b[1][1]++, 'Введен неверный E-mail')
+        );
+      }" successmessages="" value="" backgroundcolor="" id="email" label="Email" loaderheight="2" clearicon="$clear" type="text" required=""></v-text-field-stub>
+    <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
+        /* istanbul ignore next */
+        cov_12gmdwc1tz.f[3]++;
+        cov_12gmdwc1tz.s[6]++;
+        return (
+          /* istanbul ignore next */
+          (cov_12gmdwc1tz.b[2][0]++, !!value) ||
+          /* istanbul ignore next */
+          (cov_12gmdwc1tz.b[2][1]++, 'Поле Пароль не должно быть пустым')
+        );
+      }" successmessages="" value="" backgroundcolor="" id="password" label="Пароль" loaderheight="2" clearicon="$clear" type="password" required=""></v-text-field-stub>
+  </v-form-stub>
+  <div class="login-page__actions">
+    <v-btn-stub color="primary" tag="button" activeclass="" block="true" type="button">
+      Войти
+    </v-btn-stub>
+  </div>
+</div>
+`;
