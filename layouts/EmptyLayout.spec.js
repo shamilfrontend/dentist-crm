@@ -2,11 +2,11 @@ import Vue from 'vue'
 import Vuetify from 'vuetify'
 import { shallowMount } from '@vue/test-utils'
 
-import Component from './login'
+import Component from './empty'
 
 Vue.use(Vuetify)
 
-describe('LoginLayout', () => {
+describe('EmptyLayout', () => {
   let wrapper
 
   beforeEach(() => {
