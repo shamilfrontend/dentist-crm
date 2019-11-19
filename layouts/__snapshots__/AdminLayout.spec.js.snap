@@ -3,138 +3,92 @@
 exports[`AdminLayout should match snapshot 1`] = `
 <v-app-stub id="inspire">
   <v-navigation-drawer-stub app="true" height="100vh" minivariantwidth="80" mobilebreakpoint="1264" src="" tag="nav" width="256">
-    <v-list-stub tag="div" tile="true" dense="true">
-      <v-list-item-stub activeclass="" link="true" tag="div">
+    <v-list-stub tag="div" tile="true">
+      <v-list-item-stub activeclass="" exact="true" to="/admin" tag="div">
         <v-list-item-action-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
           <v-icon-stub>mdi-contacts</v-icon-stub>
         </v-list-item-action-stub>
         <v-list-item-content-stub>
           <v-list-item-title-stub>
-            Contacts
+            Панель управления
           </v-list-item-title-stub>
         </v-list-item-content-stub>
       </v-list-item-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
+      <v-list-item-stub activeclass="" exact="true" to="/admin/schedule" tag="div">
         <v-list-item-action-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
           <v-icon-stub>mdi-history</v-icon-stub>
         </v-list-item-action-stub>
         <v-list-item-content-stub>
           <v-list-item-title-stub>
-            Frequently contacted
+            Расписание
           </v-list-item-title-stub>
         </v-list-item-content-stub>
       </v-list-item-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
+      <v-list-item-stub activeclass="" exact="true" to="/admin/customers" tag="div">
         <v-list-item-action-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
           <v-icon-stub>mdi-content-copy</v-icon-stub>
         </v-list-item-action-stub>
         <v-list-item-content-stub>
           <v-list-item-title-stub>
-            Duplicates
+            Клиенты
           </v-list-item-title-stub>
         </v-list-item-content-stub>
       </v-list-item-stub>
-      <v-list-group-stub color="primary" value="true" activeclass="" appendicon="" prependicon="mdi-chevron-up" ripple="true">
-        <v-list-item-stub activeclass="" link="true" tag="div">
-          <v-list-item-action-stub>
-            <v-icon-stub>mdi-plus</v-icon-stub>
-          </v-list-item-action-stub>
-          <v-list-item-content-stub>
-            <v-list-item-title-stub>
-              Create label
-            </v-list-item-title-stub>
-          </v-list-item-content-stub>
-        </v-list-item-stub>
-      </v-list-group-stub>
-      <v-list-group-stub color="primary" activeclass="" appendicon="" prependicon="mdi-chevron-down" ripple="true">
-        <v-list-item-stub activeclass="" link="true" tag="div">
-          <!---->
-          <v-list-item-content-stub>
-            <v-list-item-title-stub>
-              Import
-            </v-list-item-title-stub>
-          </v-list-item-content-stub>
-        </v-list-item-stub>
-        <v-list-item-stub activeclass="" link="true" tag="div">
-          <!---->
-          <v-list-item-content-stub>
-            <v-list-item-title-stub>
-              Export
-            </v-list-item-title-stub>
-          </v-list-item-content-stub>
-        </v-list-item-stub>
-        <v-list-item-stub activeclass="" link="true" tag="div">
-          <!---->
-          <v-list-item-content-stub>
-            <v-list-item-title-stub>
-              Print
-            </v-list-item-title-stub>
-          </v-list-item-content-stub>
-        </v-list-item-stub>
-        <v-list-item-stub activeclass="" link="true" tag="div">
-          <!---->
-          <v-list-item-content-stub>
-            <v-list-item-title-stub>
-              Undo changes
-            </v-list-item-title-stub>
-          </v-list-item-content-stub>
-        </v-list-item-stub>
-        <v-list-item-stub activeclass="" link="true" tag="div">
-          <!---->
-          <v-list-item-content-stub>
-            <v-list-item-title-stub>
-              Other contacts
-            </v-list-item-title-stub>
-          </v-list-item-content-stub>
-        </v-list-item-stub>
-      </v-list-group-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
+      <v-list-item-stub activeclass="" exact="true" to="/admin/staff" tag="div">
         <v-list-item-action-stub>
-          <v-icon-stub>mdi-settings</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Settings
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-message</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Send feedback
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
-        <v-list-item-action-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
           <v-icon-stub>mdi-help-circle</v-icon-stub>
         </v-list-item-action-stub>
         <v-list-item-content-stub>
           <v-list-item-title-stub>
-            Help
+            Сотрудники
           </v-list-item-title-stub>
         </v-list-item-content-stub>
       </v-list-item-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
+      <v-list-item-stub activeclass="" exact="true" to="/admin/finance" tag="div">
         <v-list-item-action-stub>
-          <v-icon-stub>mdi-cellphone-link</v-icon-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
+          <v-icon-stub>mdi-attach_money</v-icon-stub>
         </v-list-item-action-stub>
         <v-list-item-content-stub>
           <v-list-item-title-stub>
-            App downloads
+            Финансы
           </v-list-item-title-stub>
         </v-list-item-content-stub>
       </v-list-item-stub>
-      <v-list-item-stub activeclass="" link="true" tag="div">
+      <v-list-item-stub activeclass="" exact="true" to="/admin/blog" tag="div">
         <v-list-item-action-stub>
-          <v-icon-stub>mdi-keyboard</v-icon-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
+          <v-icon-stub>mdi-message</v-icon-stub>
         </v-list-item-action-stub>
         <v-list-item-content-stub>
           <v-list-item-title-stub>
-            Go to the old version
+            Блог
+          </v-list-item-title-stub>
+        </v-list-item-content-stub>
+      </v-list-item-stub>
+      <v-list-item-stub activeclass="" exact="true" to="/admin/reviews" tag="div">
+        <v-list-item-action-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
+          <v-icon-stub>mdi-message</v-icon-stub>
+        </v-list-item-action-stub>
+        <v-list-item-content-stub>
+          <v-list-item-title-stub>
+            Отзывы
+          </v-list-item-title-stub>
+        </v-list-item-content-stub>
+      </v-list-item-stub>
+      <v-list-item-stub activeclass="" exact="true" to="/admin/settings" tag="div">
+        <v-list-item-action-stub>
+          <v-icon-stub>mdi-money</v-icon-stub>
+          <v-icon-stub>mdi-settings</v-icon-stub>
+        </v-list-item-action-stub>
+        <v-list-item-content-stub>
+          <v-list-item-title-stub>
+            Настройки
           </v-list-item-title-stub>
         </v-list-item-content-stub>
       </v-list-item-stub>

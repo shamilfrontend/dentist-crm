@@ -5,34 +5,34 @@ exports[`RegisterPage should match snapshot 1`] = `
   <v-form-stub lazyvalidation="true" value="true" class="register__form">
     <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
         /* istanbul ignore next */
-        cov_1sc7dburc5.f[1]++;
-        cov_1sc7dburc5.s[4]++;
+        cov_1vdut6l9z1.f[1]++;
+        cov_1vdut6l9z1.s[4]++;
         return (
           /* istanbul ignore next */
-          (cov_1sc7dburc5.b[0][0]++, !!value) ||
+          (cov_1vdut6l9z1.b[0][0]++, !!value) ||
           /* istanbul ignore next */
-          (cov_1sc7dburc5.b[0][1]++, 'Поле Email не должно быть пустым')
+          (cov_1vdut6l9z1.b[0][1]++, 'Поле Email не должно быть пустым')
         );
       },value => {
         /* istanbul ignore next */
-        cov_1sc7dburc5.f[2]++;
-        cov_1sc7dburc5.s[5]++;
+        cov_1vdut6l9z1.f[2]++;
+        cov_1vdut6l9z1.s[5]++;
         return (
           /* istanbul ignore next */
-          (cov_1sc7dburc5.b[1][0]++, /.+@.+\\..+/.test(value)) ||
+          (cov_1vdut6l9z1.b[1][0]++, /.+@.+\\..+/.test(value)) ||
           /* istanbul ignore next */
-          (cov_1sc7dburc5.b[1][1]++, 'Введен неверный E-mail')
+          (cov_1vdut6l9z1.b[1][1]++, 'Введен неверный E-mail')
         );
       }" successmessages="" value="" backgroundcolor="" id="email" label="Email" loaderheight="2" clearicon="$clear" type="text" required=""></v-text-field-stub>
     <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
         /* istanbul ignore next */
-        cov_1sc7dburc5.f[3]++;
-        cov_1sc7dburc5.s[6]++;
+        cov_1vdut6l9z1.f[3]++;
+        cov_1vdut6l9z1.s[6]++;
         return (
           /* istanbul ignore next */
-          (cov_1sc7dburc5.b[2][0]++, !!value) ||
+          (cov_1vdut6l9z1.b[2][0]++, !!value) ||
           /* istanbul ignore next */
-          (cov_1sc7dburc5.b[2][1]++, 'Поле Пароль не должно быть пустым')
+          (cov_1vdut6l9z1.b[2][1]++, 'Поле Пароль не должно быть пустым')
         );
       }" successmessages="" value="" backgroundcolor="" id="password" label="Пароль" loaderheight="2" clearicon="$clear" type="password" required=""></v-text-field-stub>
   </v-form-stub>
