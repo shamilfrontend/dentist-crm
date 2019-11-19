@@ -1,63 +1,32 @@
 <template>
   <v-app id="inspire">
+    <!-- боковое меню -->
     <v-navigation-drawer
       v-model="drawer"
       :clipped="$vuetify.breakpoint.lgAndUp"
       app
     >
-      <v-list dense>
-        <template v-for="item in items">
-          <v-row v-if="item.heading" :key="item.heading" align="center">
-            <v-col cols="6">
-              <v-subheader v-if="item.heading">
-                {{ item.heading }}
-              </v-subheader>
-            </v-col>
-            <v-col cols="6" class="text-center">
-              <a href="#!" class="body-2 black--text">EDIT</a>
-            </v-col>
-          </v-row>
-          <v-list-group
-            v-else-if="item.children"
-            :key="item.text"
-            v-model="item.model"
-            :prepend-icon="item.model ? item.icon : item['icon-alt']"
-            append-icon=""
-          >
-            <template v-slot:activator>
-              <v-list-item>
-                <v-list-item-content>
-                  <v-list-item-title>
-                    {{ item.text }}
-                  </v-list-item-title>
-                </v-list-item-content>
-              </v-list-item>
-            </template>
-            <v-list-item v-for="(child, i) in item.children" :key="i" link>
-              <v-list-item-action v-if="child.icon">
-                <v-icon>{{ child.icon }}</v-icon>
-              </v-list-item-action>
-              <v-list-item-content>
-                <v-list-item-title>
-                  {{ child.text }}
-                </v-list-item-title>
-              </v-list-item-content>
-            </v-list-item>
-          </v-list-group>
-          <v-list-item v-else :key="item.text" link>
-            <v-list-item-action>
-              <v-icon>{{ item.icon }}</v-icon>
-            </v-list-item-action>
-            <v-list-item-content>
-              <v-list-item-title>
-                {{ item.text }}
-              </v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-        </template>
+      <v-list>
+        <v-list-item
+          v-for="item in items"
+          :key="item.text"
+          :to="item.link"
+          exact
+        >
+          <v-list-item-action>
+            <v-icon>mdi-money</v-icon>
+            <v-icon>{{ item.icon }}</v-icon>
+          </v-list-item-action>
+          <v-list-item-content>
+            <v-list-item-title>
+              {{ item.text }}
+            </v-list-item-title>
+          </v-list-item-content>
+        </v-list-item>
       </v-list>
     </v-navigation-drawer>
 
+    <!-- админ хедер   -->
     <v-app-bar
       :clipped-left="$vuetify.breakpoint.lgAndUp"
       app
@@ -91,12 +60,17 @@
         /></v-avatar>
       </v-btn>
     </v-app-bar>
+
     <v-content>
       <nuxt />
     </v-content>
+
+    <!--  кнопка добавления  -->
     <v-btn @click="dialog = !dialog" bottom color="pink" dark fab fixed right>
       <v-icon>mdi-plus</v-icon>
     </v-btn>
+
+    <!--  модальное окно  -->
     <v-dialog v-model="dialog" width="800px">
       <v-card>
         <v-card-title class="grey darken-2">
@@ -149,19 +123,18 @@
 
 <script>
 export default {
-  props: {
-    source: String
-  },
   data: () => ({
     dialog: false,
     drawer: null,
     items: [
-      { icon: 'mdi-contacts', text: 'Панель управления' },
-      { icon: 'mdi-history', text: 'Расписание' },
-      { icon: 'mdi-content-copy', text: 'Клиенты' },
-      { icon: 'mdi-help-circle', text: 'Сотрудники' },
-      { icon: 'mdi-message', text: 'Финансы' },
-      { icon: 'mdi-settings', text: 'Настройки' }
+      { icon: 'mdi-contacts', text: 'Панель управления', link: '/admin' },
+      { icon: 'mdi-history', text: 'Расписание', link: '/admin/schedule' },
+      { icon: 'mdi-content-copy', text: 'Клиенты', link: '/admin/customers' },
+      { icon: 'mdi-help-circle', text: 'Сотрудники', link: '/admin/staff' },
+      { icon: 'mdi-attach_money', text: 'Финансы', link: '/admin/finance' },
+      { icon: 'mdi-message', text: 'Блог', link: '/admin/blog' },
+      { icon: 'mdi-message', text: 'Отзывы', link: '/admin/reviews' },
+      { icon: 'mdi-settings', text: 'Настройки', link: '/admin/settings' }
     ]
   })
 }
