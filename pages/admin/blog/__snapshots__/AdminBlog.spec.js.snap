@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AdminBlog should match snapshot 1`] = `
+<div class="admin-page">
+  <h1 class="admin-page__title">Блог</h1>
+</div>
+`;

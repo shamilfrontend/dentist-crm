@@ -2,6 +2,7 @@
 
 exports[`LoginPage should match snapshot 1`] = `
 <div class="login-page">
+  <h1 class="login-page__title text-center">Авторизация</h1>
   <v-form-stub lazyvalidation="true" value="true" class="login-page__form">
     <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
         /* istanbul ignore next */

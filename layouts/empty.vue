@@ -4,11 +4,6 @@
       <v-container class="fill-height" fluid>
         <v-row align="center" justify="center">
           <v-col cols="12" sm="8" md="4">
-            <v-tabs slot="extension" class="empty-tabs" centered>
-              <v-tab v-for="(tab, index) in tabs" :key="index" :to="tab.link">
-                {{ tab.name }}
-              </v-tab>
-            </v-tabs>
             <nuxt />
           </v-col>
         </v-row>

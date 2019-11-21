@@ -2,7 +2,7 @@
 
 exports[`AdminPage should match snapshot 1`] = `
 <div class="admin-page">
-  <h1>Расписание</h1>
+  <h1 class="admin-page__title">Панель управления</h1>
   <v-row-stub tag="div">
     <v-col-stub sm="12" lg="3" tag="div" class="mb-4">
       <v-select-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="month" appendicon="$dropdown" backgroundcolor="" label="Type" loaderheight="2" clearicon="$clear" type="text" valuecomparator="function deepEqual(a, b) {
