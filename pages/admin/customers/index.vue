@@ -1,6 +1,6 @@
 <template>
-  <div class="customers">
-    <h1>Клиенты</h1>
+  <div class="admin-page">
+    <h1 class="admin-page__title">Клиенты</h1>
 
     <v-simple-table class="mb-5">
       <template v-slot:default>
@@ -107,9 +107,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.customers {
-  padding: 5px 20px 20px;
-}
-</style>
