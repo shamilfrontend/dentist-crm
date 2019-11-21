@@ -2,37 +2,38 @@
 
 exports[`LoginPage should match snapshot 1`] = `
 <div class="login-page">
+  <h1 class="login-page__title text-center">Авторизация</h1>
   <v-form-stub lazyvalidation="true" value="true" class="login-page__form">
     <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
         /* istanbul ignore next */
-        cov_12gmdwc1tz.f[1]++;
-        cov_12gmdwc1tz.s[4]++;
+        cov_19si6tl3at.f[1]++;
+        cov_19si6tl3at.s[4]++;
         return (
           /* istanbul ignore next */
-          (cov_12gmdwc1tz.b[0][0]++, !!value) ||
+          (cov_19si6tl3at.b[0][0]++, !!value) ||
           /* istanbul ignore next */
-          (cov_12gmdwc1tz.b[0][1]++, 'Поле Email не должно быть пустым')
+          (cov_19si6tl3at.b[0][1]++, 'Поле Email не должно быть пустым')
         );
       },value => {
         /* istanbul ignore next */
-        cov_12gmdwc1tz.f[2]++;
-        cov_12gmdwc1tz.s[5]++;
+        cov_19si6tl3at.f[2]++;
+        cov_19si6tl3at.s[5]++;
         return (
           /* istanbul ignore next */
-          (cov_12gmdwc1tz.b[1][0]++, /.+@.+\\..+/.test(value)) ||
+          (cov_19si6tl3at.b[1][0]++, /.+@.+\\..+/.test(value)) ||
           /* istanbul ignore next */
-          (cov_12gmdwc1tz.b[1][1]++, 'Введен неверный E-mail')
+          (cov_19si6tl3at.b[1][1]++, 'Введен неверный E-mail')
         );
       }" successmessages="" value="" backgroundcolor="" id="email" label="Email" loaderheight="2" clearicon="$clear" type="text" required=""></v-text-field-stub>
     <v-text-field-stub errorcount="1" errormessages="" messages="" rules="value => {
         /* istanbul ignore next */
-        cov_12gmdwc1tz.f[3]++;
-        cov_12gmdwc1tz.s[6]++;
+        cov_19si6tl3at.f[3]++;
+        cov_19si6tl3at.s[6]++;
         return (
           /* istanbul ignore next */
-          (cov_12gmdwc1tz.b[2][0]++, !!value) ||
+          (cov_19si6tl3at.b[2][0]++, !!value) ||
           /* istanbul ignore next */
-          (cov_12gmdwc1tz.b[2][1]++, 'Поле Пароль не должно быть пустым')
+          (cov_19si6tl3at.b[2][1]++, 'Поле Пароль не должно быть пустым')
         );
       }" successmessages="" value="" backgroundcolor="" id="password" label="Пароль" loaderheight="2" clearicon="$clear" type="password" required=""></v-text-field-stub>
   </v-form-stub>

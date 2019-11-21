@@ -1,6 +1,6 @@
 <template>
   <div class="admin-page">
-    <h1>Расписание</h1>
+    <h1 class="admin-page__title">Панель управления</h1>
 
     <v-row>
       <v-col sm="12" lg="3" class="mb-4">
@@ -316,14 +316,3 @@ export default {
   }
 }
 </script>
-
-<style lang="scss" scoped>
-.admin-page {
-  padding: 10px 15px;
-
-  h1 {
-    margin-top: 0;
-    margin-bottom: 20px;
-  }
-}
-</style>
