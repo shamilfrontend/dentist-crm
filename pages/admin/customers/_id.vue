@@ -26,23 +26,11 @@
             <v-col cols="12">
               <h3 class="section-title">Снимки рентгена</h3>
               <ul class="roentgen-photos">
-                <li class="roentgen-photo">
-                  <img src="./img/roentgen/1.jpg" alt="roentgen" />
-                </li>
-                <li class="roentgen-photo">
-                  <img src="./img/roentgen/2.jpg" alt="roentgen" />
-                </li>
-                <li class="roentgen-photo">
-                  <img src="./img/roentgen/3.jpg" alt="roentgen" />
-                </li>
-                <li class="roentgen-photo">
-                  <img src="./img/roentgen/4.jpg" alt="roentgen" />
-                </li>
-                <li class="roentgen-photo">
-                  <img src="./img/roentgen/5.jpg" alt="roentgen" />
-                </li>
-                <li class="roentgen-photo">
-                  <img src="./img/roentgen/6.jpg" alt="roentgen" />
+                <li v-for="image in 6" :key="image" class="roentgen-photo">
+                  <img
+                    :src="require(`./img/roentgen/${image}.jpg`)"
+                    alt="roentgen"
+                  />
                 </li>
               </ul>
             </v-col>
