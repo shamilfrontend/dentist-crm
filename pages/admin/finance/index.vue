@@ -1,5 +1,7 @@
 <template>
-  <div class="">finance</div>
+  <div class="admin-page">
+    <h1 class="admin-page__title">Финансы</h1>
+  </div>
 </template>
 
 <script>
@@ -8,5 +10,3 @@ export default {
   layout: 'admin'
 }
 </script>
-
-<style scoped></style>
