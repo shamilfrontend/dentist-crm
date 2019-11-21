@@ -9,7 +9,7 @@
         <v-col cols="9">
           <v-row class="mb-5">
             <v-col cols="12">
-              <h3>Контактная информация</h3>
+              <h3 class="section-title">Контактная информация</h3>
               <v-simple-table>
                 <template v-slot:default>
                   <tr>
@@ -24,21 +24,27 @@
               </v-simple-table>
             </v-col>
             <v-col cols="12">
-              <div>
-                <h2>
-                  Какой зуб Вас беспокоит?
-                </h2>
-              </div>
-              <div class="tooth-wrapper">
-                <img src="./img/tooth.svg" alt="tooth" />
-                <div
-                  class="tooth-number disabled"
-                  data-next-step="2"
-                  data-title="Закрыть"
-                >
-                  &times;
-                </div>
-              </div>
+              <h3 class="section-title">Снимки рентгена</h3>
+              <ul class="roentgen-photos">
+                <li class="roentgen-photo">
+                  <img src="./img/roentgen/1.jpg" alt="roentgen" />
+                </li>
+                <li class="roentgen-photo">
+                  <img src="./img/roentgen/2.jpg" alt="roentgen" />
+                </li>
+                <li class="roentgen-photo">
+                  <img src="./img/roentgen/3.jpg" alt="roentgen" />
+                </li>
+                <li class="roentgen-photo">
+                  <img src="./img/roentgen/4.jpg" alt="roentgen" />
+                </li>
+                <li class="roentgen-photo">
+                  <img src="./img/roentgen/5.jpg" alt="roentgen" />
+                </li>
+                <li class="roentgen-photo">
+                  <img src="./img/roentgen/6.jpg" alt="roentgen" />
+                </li>
+              </ul>
             </v-col>
           </v-row>
         </v-col>
@@ -78,5 +84,21 @@ export default {
   width: 200px;
   margin: 0 auto;
   border-radius: 50%;
+}
+
+.section-title {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.roentgen-photos {
+  columns: 3;
+  column-gap: 20px;
+  padding-left: 0;
+}
+
+.roentgen-photo {
+  list-style: none;
+  margin-bottom: 10px;
 }
 </style>

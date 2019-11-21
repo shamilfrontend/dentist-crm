@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1574362126706" clover="3.2.0">
-  <project timestamp="1574362126706" name="All files">
+<coverage generated="1574367000539" clover="3.2.0">
+  <project timestamp="1574367000540" name="All files">
     <metrics statements="44" coveredstatements="29" conditionals="22" coveredconditionals="3" methods="34" coveredmethods="23" elements="100" coveredelements="55" complexity="0" loc="44" ncloc="44" packages="11" files="14" classes="14"/>
     <package name="layouts">
       <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="6" coveredmethods="6"/>
@@ -61,7 +61,7 @@
       <file name="_id.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/customers/_id.vue">
         <metrics statements="2" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="0"/>
         <line num="1" count="0" type="stmt"/>
-        <line num="58" count="0" type="stmt"/>
+        <line num="64" count="0" type="stmt"/>
       </file>
       <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/customers/index.vue">
         <metrics statements="4" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="4" coveredmethods="2"/>

@@ -1,8 +1,8 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`AdminPage should match snapshot 1`] = `
-<div class="customers">
-  <h1>Клиенты</h1>
+exports[`AdminCustomers should match snapshot 1`] = `
+<div class="admin-page">
+  <h1 class="admin-page__title">Клиенты</h1>
   <v-simple-table-stub class="mb-5"></v-simple-table-stub>
   <div class="text-center">
     <v-pagination-stub length="15" nexticon="$next" previcon="$prev" totalvisible="7" value="1"></v-pagination-stub>
