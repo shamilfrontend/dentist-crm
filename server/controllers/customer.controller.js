@@ -37,7 +37,9 @@ module.exports.getById = async (req, res) => {
 
 module.exports.update = async (req, res) => {
   const $set = {
-    name: req.params.name
+    name: req.body.name,
+    phone: req.body.phone,
+    imageUrl: req.body.imageUrl
   }
 
   try {
