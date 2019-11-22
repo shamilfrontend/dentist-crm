@@ -58,37 +58,37 @@ export default {
     return {
       desserts: [
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Frozen Yogurt',
           phone: '8928-312-46-89'
         },
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Ice cream sandwich',
           phone: '8928-312-46-89'
         },
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Eclair',
           phone: '8928-312-46-89'
         },
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Cupcake',
           phone: '8928-312-46-89'
         },
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Gingerbread',
           phone: '8928-312-46-89'
         },
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Jelly bean',
           phone: '8928-312-46-89'
         },
         {
-          image: require('./img/profile.png'),
+          image: global.require('./img/profile.png'),
           name: 'Lollipop',
           phone: '8928-312-46-89'
         }
