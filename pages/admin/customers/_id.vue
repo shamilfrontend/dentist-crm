@@ -4,7 +4,7 @@
     <v-container fluid>
       <v-row>
         <v-col cols="3">
-          <img src="./img/profile.svg" class="profile" alt="profile" />
+          <img src="./img/profile.png" class="profile" alt="profile" />
         </v-col>
         <v-col cols="9">
           <v-row class="mb-5">

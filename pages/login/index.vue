@@ -73,7 +73,7 @@ $padding-indent: 20px;
 
 .login-page {
   background-color: var(--color-dark-gray);
-  color: var(--color-white);
+  color: #fff;
 
   &__title {
     margin: 0;

@@ -1,11 +1,13 @@
 const Customer = require('../models/customer.model')
 
+const baseUrl =
+  'https://sun9-61.userapi.com/c857128/v857128499/58213/Su6P0fsSSB4.jpg?ava=1'
+
 module.exports.create = async (req, res) => {
   const newCustomer = new Customer({
-    name: `Customer_${Date.now()}`,
-    phone: '89250492607',
-    imageUrl:
-      'https://sun9-61.userapi.com/c857128/v857128499/58213/Su6P0fsSSB4.jpg?ava=1'
+    name: req.body.name,
+    phone: req.body.phone,
+    imageUrl: req.body.imageUrl || baseUrl
   })
 
   try {
@@ -36,6 +38,32 @@ module.exports.getById = async (req, res) => {
   }
 }
 
-module.exports.update = async (req, res) => {}
+module.exports.update = async (req, res) => {
+  const $set = {
+    name: req.params.name
+  }
 
-module.exports.remove = async (req, res) => {}
+  try {
+    const customer = await Customer.findOneAndUpdate(
+      { _id: req.params.id },
+      { $set },
+      { new: true }
+    )
+    res.status(200).json(customer)
+  } catch (e) {
+    res.status(500).json(e)
+  }
+}
+
+module.exports.remove = async (req, res) => {
+  try {
+    await Customer.deleteOne({
+      _id: req.params.id
+    })
+    res.json({
+      message: 'Успешно удалено'
+    })
+  } catch (e) {
+    res.status(500).json(e)
+  }
+}
