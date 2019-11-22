@@ -1,13 +1,10 @@
 const Customer = require('../models/customer.model')
 
-const baseUrl =
-  'https://sun9-61.userapi.com/c857128/v857128499/58213/Su6P0fsSSB4.jpg?ava=1'
-
 module.exports.create = async (req, res) => {
   const newCustomer = new Customer({
     name: req.body.name,
     phone: req.body.phone,
-    imageUrl: req.body.imageUrl || baseUrl
+    imageUrl: req.body.imageUrl
   })
 
   try {
