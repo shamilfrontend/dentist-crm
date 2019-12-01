@@ -6,7 +6,7 @@
       <template v-slot:default>
         <thead>
           <tr>
-            <th class="text-left">ID</th>
+            <th class="text-left">№</th>
             <th class="text-left">Фотография</th>
             <th class="text-left">Имя</th>
             <th class="text-left">Телефон</th>
@@ -14,26 +14,26 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(item, index) in desserts" :key="index">
+          <tr v-for="(item, index) in customers" :key="index">
             <td width="100px">{{ index + 1 }}</td>
             <td width="150px">
-              <img :src="item.image" :alt="item.name" />
+              <img :src="item.imageUrl" :alt="item.name" />
             </td>
             <td>
-              <nuxt-link :to="`/admin/customers/${index + 1}`">
+              <nuxt-link :to="`/admin/customers/${item._id}`">
                 {{ item.name }}
               </nuxt-link>
             </td>
             <td>{{ item.phone }}</td>
             <td width="200px">
               <v-btn
-                @click="handleOpenClientClick(index + 1)"
+                @click="handleOpenClientClick(item._id)"
                 color="primary"
                 class="mb-2"
               >
                 Открыть
               </v-btn>
-              <v-btn @click="handleDeleteClientClick" color="error">
+              <v-btn @click="handleDeleteClientClick(item._id)" color="error">
                 Удалить
               </v-btn>
             </td>
@@ -43,8 +43,17 @@
     </v-simple-table>
 
     <div class="text-center">
-      <v-pagination v-model="page" :length="15" :total-visible="7" />
+      <v-pagination
+        v-model="page"
+        :length="customers.length / visible"
+        :total-visible="visible"
+      />
     </div>
+    <p>{{ customers.length }}</p>
+
+    <v-snackbar v-model="snackbar" :timeout="3000" :top="true" :right="true">
+      {{ notifyText }}
+    </v-snackbar>
   </div>
 </template>
 
@@ -56,44 +65,19 @@ export default {
 
   data() {
     return {
-      desserts: [
-        {
-          image: require('./img/profile.png'),
-          name: 'Frozen Yogurt',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: require('./img/profile.png'),
-          name: 'Ice cream sandwich',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: require('./img/profile.png'),
-          name: 'Eclair',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: require('./img/profile.png'),
-          name: 'Cupcake',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: require('./img/profile.png'),
-          name: 'Gingerbread',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: require('./img/profile.png'),
-          name: 'Jelly bean',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: require('./img/profile.png'),
-          name: 'Lollipop',
-          phone: '8928-312-46-89'
-        }
-      ],
-      page: 1
+      page: 1,
+      visible: 7,
+      snackbar: false,
+      notifyText: '',
+      color: '',
+      timeout: 30000
+    }
+  },
+
+  async asyncData({ $axios }) {
+    const customers = await $axios.$get('/api/v1/customer')
+    return {
+      customers
     }
   },
 
@@ -101,8 +85,14 @@ export default {
     handleOpenClientClick(id) {
       this.$router.push(`/admin/customers/${id}`)
     },
-    handleDeleteClientClick() {
-      console.log(234)
+    async handleDeleteClientClick(id) {
+      // отправь запрос удаления и получи результат сообщения
+      const { message } = await this.$axios.$delete(`/api/v1/customer/${id}`)
+      // отфильтровать всех кроме удаленного
+      this.customers = this.customers.filter((customer) => customer._id !== id)
+      // уведомление
+      this.notifyText = message
+      this.snackbar = true
     }
   }
 }
