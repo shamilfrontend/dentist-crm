@@ -4,7 +4,7 @@
     <v-container fluid>
       <v-row>
         <v-col cols="3">
-          <img src="./img/profile.png" class="profile" alt="profile" />
+          <img :src="customer.imageUrl" class="profile" alt="profile" />
         </v-col>
         <v-col cols="9">
           <v-row class="mb-5">
@@ -17,8 +17,8 @@
                     <th class="text-left">Телефон</th>
                   </tr>
                   <tr>
-                    <td>Name</td>
-                    <td>9 988 888 99 88</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.phone }}</td>
                   </tr>
                 </template>
               </v-simple-table>
@@ -61,6 +61,13 @@ export default {
           href: ''
         }
       ]
+    }
+  },
+
+  async asyncData({ $axios, params }) {
+    const customer = await $axios.$get(`/api/v1/customer/${params.id}`)
+    return {
+      customer
     }
   }
 }
