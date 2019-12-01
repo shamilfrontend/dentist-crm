@@ -1,10 +1,13 @@
 const Customer = require('../models/customer.model')
 
+const defaultImage =
+  'https://trello-avatars.s3.amazonaws.com/46257dfa574b7aa591d157defbc95bc8/original.png'
+
 module.exports.create = async (req, res) => {
   const newCustomer = new Customer({
     name: req.body.name,
     phone: req.body.phone,
-    imageUrl: req.body.imageUrl
+    imageUrl: req.body.imageUrl || defaultImage
   })
 
   try {

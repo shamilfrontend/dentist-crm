@@ -54,14 +54,22 @@
     <v-snackbar v-model="snackbar" :timeout="3000" :top="true" :right="true">
       {{ notifyText }}
     </v-snackbar>
+
+    <add-customer @after-add-customer="handleAfterAddCustomer" />
   </div>
 </template>
 
 <script>
+import AddCustomer from '@/components/admin/AddCustomer'
+
 export default {
   name: 'Customers',
 
   layout: 'admin',
+
+  components: {
+    AddCustomer
+  },
 
   data() {
     return {
@@ -93,6 +101,9 @@ export default {
       // уведомление
       this.notifyText = message
       this.snackbar = true
+    },
+    handleAfterAddCustomer(newCustomer) {
+      this.customers.push(newCustomer)
     }
   }
 }
