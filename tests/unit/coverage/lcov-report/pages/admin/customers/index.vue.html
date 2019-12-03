@@ -20,9 +20,9 @@
     </h1>
     <div class='clearfix'>
       <div class='fl pad1y space-right2'>
-        <span class="strong">50% </span>
+        <span class="strong">27.27% </span>
         <span class="quiet">Statements</span>
-        <span class='fraction'>2/4</span>
+        <span class='fraction'>3/11</span>
       </div>
       <div class='fl pad1y space-right2'>
         <span class="strong">100% </span>
@@ -30,21 +30,21 @@
         <span class='fraction'>0/0</span>
       </div>
       <div class='fl pad1y space-right2'>
-        <span class="strong">50% </span>
+        <span class="strong">28.57% </span>
         <span class="quiet">Functions</span>
-        <span class='fraction'>2/4</span>
+        <span class='fraction'>2/7</span>
       </div>
       <div class='fl pad1y space-right2'>
-        <span class="strong">50% </span>
+        <span class="strong">27.27% </span>
         <span class="quiet">Lines</span>
-        <span class='fraction'>2/4</span>
+        <span class='fraction'>3/11</span>
       </div>
     </div>
     <p class="quiet">
       Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
     </p>
   </div>
-  <div class='status-line medium'></div>
+  <div class='status-line low'></div>
 <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -155,7 +155,13 @@
 <a name='L107'></a><a href='#L107'>107</a>
 <a name='L108'></a><a href='#L108'>108</a>
 <a name='L109'></a><a href='#L109'>109</a>
-<a name='L110'></a><a href='#L110'>110</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">6x</span>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -224,6 +230,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -234,28 +241,23 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -272,7 +274,7 @@
       &lt;template v-slot:default&gt;
         &lt;thead&gt;
           &lt;tr&gt;
-            &lt;th class="text-left"&gt;ID&lt;/th&gt;
+            &lt;th class="text-left"&gt;№&lt;/th&gt;
             &lt;th class="text-left"&gt;Фотография&lt;/th&gt;
             &lt;th class="text-left"&gt;Имя&lt;/th&gt;
             &lt;th class="text-left"&gt;Телефон&lt;/th&gt;
@@ -280,26 +282,26 @@
           &lt;/tr&gt;
         &lt;/thead&gt;
         &lt;tbody&gt;
-          &lt;tr v-for="(item, index) in desserts" :key="index"&gt;
+          &lt;tr v-for="(item, index) in customers" :key="index"&gt;
             &lt;td width="100px"&gt;{{ index + 1 }}&lt;/td&gt;
             &lt;td width="150px"&gt;
-              &lt;img :src="item.image" :alt="item.name" /&gt;
+              &lt;img :src="item.imageUrl" :alt="item.name" /&gt;
             &lt;/td&gt;
             &lt;td&gt;
-              &lt;nuxt-link :to="`/admin/customers/${index + 1}`"&gt;
+              &lt;nuxt-link :to="`/admin/customers/${item._id}`"&gt;
                 {{ item.name }}
               &lt;/nuxt-link&gt;
             &lt;/td&gt;
             &lt;td&gt;{{ item.phone }}&lt;/td&gt;
             &lt;td width="200px"&gt;
               &lt;v-btn
-                @click="handleOpenClientClick(index + 1)"
+                @click="handleOpenClientClick(item._id)"
                 color="primary"
                 class="mb-2"
               &gt;
                 Открыть
               &lt;/v-btn&gt;
-              &lt;v-btn @click="handleDeleteClientClick" color="error"&gt;
+              &lt;v-btn @click="handleDeleteClientClick(item._id)" color="error"&gt;
                 Удалить
               &lt;/v-btn&gt;
             &lt;/td&gt;
@@ -309,57 +311,49 @@
     &lt;/v-simple-table&gt;
 &nbsp;
     &lt;div class="text-center"&gt;
-      &lt;v-pagination v-model="page" :length="15" :total-visible="7" /&gt;
+      &lt;v-pagination
+        v-model="page"
+        :length="customers.length / visible"
+        :total-visible="visible"
+      /&gt;
     &lt;/div&gt;
+    &lt;p&gt;{{ customers.length }}&lt;/p&gt;
+&nbsp;
+    &lt;v-snackbar v-model="snackbar" :timeout="3000" :top="true" :right="true"&gt;
+      {{ notifyText }}
+    &lt;/v-snackbar&gt;
+&nbsp;
+    &lt;add-customer @after-add-customer="handleAfterAddCustomer" /&gt;
   &lt;/div&gt;
 &lt;/template&gt;
 &nbsp;
 &lt;script&gt;
+import AddCustomer from '@/components/admin/AddCustomer'
+&nbsp;
 export default {
   name: 'Customers',
 &nbsp;
   layout: 'admin',
 &nbsp;
+  components: {
+    AddCustomer
+  },
+&nbsp;
   data() {
     return {
-      desserts: [
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Frozen Yogurt',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Ice cream sandwich',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Eclair',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Cupcake',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Gingerbread',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Jelly bean',
-          phone: '8928-312-46-89'
-        },
-        {
-          image: global.require('./img/profile.png'),
-          name: 'Lollipop',
-          phone: '8928-312-46-89'
-        }
-      ],
-      page: 1
+      page: 1,
+      visible: 7,
+      snackbar: false,
+      notifyText: '',
+      color: '',
+      timeout: 30000
+    }
+  },
+&nbsp;
+<span class="fstat-no" title="function not covered" >  async asyncData({ $axios }) {</span>
+<span class="cstat-no" title="statement not covered" >    const customers = await $axios.$get('/api/v1/customer')</span>
+<span class="cstat-no" title="statement not covered" >    return {</span>
+      customers
     }
   },
 &nbsp;
@@ -367,8 +361,17 @@ export default {
 <span class="fstat-no" title="function not covered" >    handleOpenClientClick(id) {</span>
 <span class="cstat-no" title="statement not covered" >      this.$router.push(`/admin/customers/${id}`)</span>
     },
-<span class="fstat-no" title="function not covered" >    handleDeleteClientClick() {</span>
-<span class="cstat-no" title="statement not covered" >      console.log(234)</span>
+<span class="fstat-no" title="function not covered" >    async handleDeleteClientClick(id) {</span>
+      // отправь запрос удаления и получи результат сообщения
+<span class="cstat-no" title="statement not covered" >      const { message } = await this.$axios.$delete(`/api/v1/customer/${id}`)</span>
+      // отфильтровать всех кроме удаленного
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >      this.customers = this.customers.filter((customer) =&gt; customer._id !== id)</span></span>
+      // уведомление
+<span class="cstat-no" title="statement not covered" >      this.notifyText = message</span>
+<span class="cstat-no" title="statement not covered" >      this.snackbar = true</span>
+    },
+<span class="fstat-no" title="function not covered" >    handleAfterAddCustomer(newCustomer) {</span>
+<span class="cstat-no" title="statement not covered" >      this.customers.push(newCustomer)</span>
     }
   }
 }
@@ -379,7 +382,7 @@ export default {
 </div><!-- /wrapper -->
 <div class='footer quiet pad2 space-top1 center small'>
   Code coverage
-  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Fri Nov 22 2019 10:21:08 GMT+0300 (Moscow Standard Time)
+  generated by <a href="https://istanbul.js.org/" target="_blank">istanbul</a> at Tue Dec 03 2019 17:42:50 GMT+0300 (Moscow Standard Time)
 </div>
 </div>
 <script src="../../../prettify.js"></script>

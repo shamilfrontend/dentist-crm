@@ -1,20 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1574407268092" clover="3.2.0">
-  <project timestamp="1574407268092" name="All files">
-    <metrics statements="29" coveredstatements="22" conditionals="8" coveredconditionals="2" methods="26" coveredmethods="19" elements="63" coveredelements="43" complexity="0" loc="29" ncloc="29" packages="11" files="14" classes="14"/>
+<coverage generated="1575384170601" clover="3.2.0">
+  <project timestamp="1575384170602" name="All files">
+    <metrics statements="47" coveredstatements="25" conditionals="8" coveredconditionals="2" methods="33" coveredmethods="21" elements="88" coveredelements="48" complexity="0" loc="47" ncloc="47" packages="12" files="15" classes="15"/>
+    <package name="components.admin.AddCustomer">
+      <metrics statements="9" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="2"/>
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/components/admin/AddCustomer/index.vue">
+        <metrics statements="9" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="2"/>
+        <line num="1" count="9" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="60" count="0" type="stmt"/>
+        <line num="62" count="0" type="stmt"/>
+        <line num="64" count="0" type="stmt"/>
+        <line num="66" count="0" type="stmt"/>
+        <line num="68" count="0" type="stmt"/>
+        <line num="70" count="0" type="stmt"/>
+        <line num="71" count="0" type="stmt"/>
+      </file>
+    </package>
     <package name="layouts">
       <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="6" coveredmethods="6"/>
-      <file name="admin.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/layouts/admin.vue">
+      <file name="admin.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/layouts/admin.vue">
         <metrics statements="3" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
         <line num="1" count="25" type="stmt"/>
-        <line num="118" count="2" type="stmt"/>
-        <line num="135" count="1" type="stmt"/>
+        <line num="64" count="2" type="stmt"/>
+        <line num="80" count="1" type="stmt"/>
       </file>
-      <file name="default.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/layouts/default.vue">
+      <file name="default.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/layouts/default.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
-      <file name="empty.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/layouts/empty.vue">
+      <file name="empty.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/layouts/empty.vue">
         <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
         <line num="1" count="6" type="stmt"/>
         <line num="20" count="1" type="stmt"/>
@@ -22,78 +37,87 @@
     </package>
     <package name="pages">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.blog">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/blog/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/blog/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.customers">
-      <metrics statements="6" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="6" coveredmethods="2"/>
-      <file name="_id.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/customers/_id.vue">
-        <metrics statements="2" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="0"/>
+      <metrics statements="15" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="10" coveredmethods="2"/>
+      <file name="_id.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/customers/_id.vue">
+        <metrics statements="4" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="0"/>
         <line num="1" count="0" type="stmt"/>
-        <line num="52" count="0" type="stmt"/>
+        <line num="74" count="0" type="stmt"/>
+        <line num="90" count="0" type="stmt"/>
+        <line num="91" count="0" type="stmt"/>
       </file>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/customers/index.vue">
-        <metrics statements="4" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="4" coveredmethods="2"/>
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/customers/index.vue">
+        <metrics statements="11" coveredstatements="3" conditionals="0" coveredconditionals="0" methods="7" coveredmethods="2"/>
         <line num="1" count="6" type="stmt"/>
-        <line num="58" count="1" type="stmt"/>
+        <line num="63" count="1" type="stmt"/>
+        <line num="75" count="1" type="stmt"/>
+        <line num="86" count="0" type="stmt"/>
+        <line num="87" count="0" type="stmt"/>
+        <line num="94" count="0" type="stmt"/>
+        <line num="98" count="0" type="stmt"/>
+        <line num="100" count="0" type="stmt"/>
         <line num="102" count="0" type="stmt"/>
-        <line num="105" count="0" type="stmt"/>
+        <line num="103" count="0" type="stmt"/>
+        <line num="106" count="0" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.finance">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/finance/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/finance/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.reviews">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/reviews/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/reviews/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.schedule">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/schedule/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/schedule/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.settings">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/settings/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/settings/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.admin.staff">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/admin/staff/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/admin/staff/index.vue">
         <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="6" type="stmt"/>
       </file>
     </package>
     <package name="pages.login">
       <metrics statements="9" coveredstatements="6" conditionals="8" coveredconditionals="2" methods="6" coveredmethods="3"/>
-      <file name="index.vue" path="/Users/sh.alisultanov/Desktop/Projects/github/dentist-stalsk-crm/pages/login/index.vue">
+      <file name="index.vue" path="/Users/samilalisultanov/Desktop/projects/dentist-stalsk-crm/pages/login/index.vue">
         <metrics statements="9" coveredstatements="6" conditionals="8" coveredconditionals="2" methods="6" coveredmethods="3"/>
         <line num="1" count="18" type="stmt"/>
         <line num="43" count="2" type="stmt"/>
