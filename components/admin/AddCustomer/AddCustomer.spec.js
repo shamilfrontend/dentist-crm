@@ -7,8 +7,6 @@ import Component from './index'
 
 Vue.use(Vuetify)
 
-global.require = () => {}
-
 describe('AddCustomer', () => {
   let wrapper
 
