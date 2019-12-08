@@ -7,6 +7,7 @@
 <script>
 export default {
   name: 'Finance',
+
   layout: 'admin'
 }
 </script>

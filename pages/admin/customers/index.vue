@@ -49,7 +49,6 @@
         :total-visible="visible"
       />
     </div>
-    <p>{{ customers.length }}</p>
 
     <v-snackbar v-model="snackbar" :timeout="3000" :top="true" :right="true">
       {{ notifyText }}
@@ -78,7 +77,8 @@ export default {
       snackbar: false,
       notifyText: '',
       color: '',
-      timeout: 30000
+      timeout: 30000,
+      customers: []
     }
   },
 
