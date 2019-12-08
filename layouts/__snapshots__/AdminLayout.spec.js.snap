@@ -106,46 +106,5 @@ exports[`AdminLayout should match snapshot 1`] = `
   <v-content-stub tag="main">
     <nuxt-stub></nuxt-stub>
   </v-content-stub>
-  <v-btn-stub color="pink" dark="true" tag="button" activeclass="" bottom="true" fixed="true" right="true" fab="true" type="button">
-    <v-icon-stub>mdi-plus</v-icon-stub>
-  </v-btn-stub>
-  <v-dialog-stub opendelay="0" closedelay="0" contentclass="" maxwidth="none" origin="center center" retainfocus="true" transition="dialog-transition" width="800px">
-    <v-card-stub loaderheight="4" tag="div">
-      <v-card-title-stub class="grey darken-2">
-        Create contact
-      </v-card-title-stub>
-      <v-container-stub tag="div">
-        <v-row-stub tag="div" class="mx-2">
-          <v-col-stub cols="12" tag="div" class="align-center justify-space-between">
-            <v-row-stub tag="div" align="center" class="mr-0">
-              <v-avatar-stub size="40px" class="mx-3"><img src="//ssl.gstatic.com/s2/oz/images/sge/grey_silhouette.png" alt=""></v-avatar-stub>
-              <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" loaderheight="2" clearicon="$clear" placeholder="Name" type="text"></v-text-field-stub>
-            </v-row-stub>
-          </v-col-stub>
-          <v-col-stub cols="6" tag="div">
-            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" prependicon="business" loaderheight="2" clearicon="$clear" placeholder="Company" type="text"></v-text-field-stub>
-          </v-col-stub>
-          <v-col-stub cols="6" tag="div">
-            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" loaderheight="2" clearicon="$clear" placeholder="Job title" type="text"></v-text-field-stub>
-          </v-col-stub>
-          <v-col-stub cols="12" tag="div">
-            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" prependicon="mail" loaderheight="2" clearicon="$clear" placeholder="Email" type="text"></v-text-field-stub>
-          </v-col-stub>
-          <v-col-stub cols="12" tag="div">
-            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" prependicon="phone" loaderheight="2" clearicon="$clear" placeholder="(000) 000 - 0000" type="tel"></v-text-field-stub>
-          </v-col-stub>
-          <v-col-stub cols="12" tag="div">
-            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" prependicon="notes" loaderheight="2" clearicon="$clear" placeholder="Notes" type="text"></v-text-field-stub>
-          </v-col-stub>
-        </v-row-stub>
-      </v-container-stub>
-      <v-card-actions-stub>
-        <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">More</v-btn-stub>
-        <v-spacer-stub></v-spacer-stub>
-        <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">Cancel</v-btn-stub>
-        <v-btn-stub tag="button" activeclass="" text="true" type="button">Save</v-btn-stub>
-      </v-card-actions-stub>
-    </v-card-stub>
-  </v-dialog-stub>
 </v-app-stub>
 `;

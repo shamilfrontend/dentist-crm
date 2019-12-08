@@ -26,12 +26,40 @@ describe('AdminCustomers', () => {
   // каждый прогон теста
   beforeEach(() => {
     // заново просим создаст компонент, при каждом запуске теста
-    wrapper = shallowMount(Component)
+    wrapper = shallowMount(Component, {
+      mocks: {
+        $router: {
+          push: () => {}
+        }
+      }
+    })
   })
 
   // тест снимка кода (snapshot)
   test('should match snapshot', () => {
     // expect - функция проверки чего-либо
     expect(wrapper.html()).toMatchSnapshot()
+  })
+  /*
+const spy = jest.fn();
+wrapper.vm.$router.push = spy;
+wrapper.vm.handleOpenClientClick();
+expect(spy).toBeCalled();
+  */
+
+  // Категория для методов
+  describe('methods', () => {
+    describe('handleOpenClientClick', () => {
+      test('should call $router.push', () => {
+        // создаем шпиона чтобы отследить вызов
+        const spy = jest.fn()
+        // цепляем шпиона
+        wrapper.vm.$router.push = spy
+        // вызов метода
+        wrapper.vm.handleOpenClientClick(1)
+        // проверяем вызвался ли шпион
+        expect(spy).toBeCalled()
+      })
+    })
   })
 })

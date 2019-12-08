@@ -3,5 +3,7 @@
 exports[`AdminStaff should match snapshot 1`] = `
 <div class="admin-page">
   <h1 class="admin-page__title">Сотрудники</h1>
+  <v-simple-table-stub class="mb-5"></v-simple-table-stub>
+  <add-staff-stub></add-staff-stub>
 </div>
 `;

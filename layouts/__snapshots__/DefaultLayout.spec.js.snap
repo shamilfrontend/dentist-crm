@@ -2,6 +2,11 @@
 
 exports[`DefaultLayout should match snapshot 1`] = `
 <v-app-stub id="app">
-  <nuxt-stub></nuxt-stub>
+  <app-sidebar-stub></app-sidebar-stub>
+  <v-content-stub tag="main">
+    <div class="page-content">
+      <nuxt-stub></nuxt-stub>
+    </div>
+  </v-content-stub>
 </v-app-stub>
 `;

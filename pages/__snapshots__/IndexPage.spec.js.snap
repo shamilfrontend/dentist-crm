@@ -2,6 +2,6 @@
 
 exports[`IndexPage should match snapshot 1`] = `
 <div>
-  index
+  <h1>главная страница</h1>
 </div>
 `;
