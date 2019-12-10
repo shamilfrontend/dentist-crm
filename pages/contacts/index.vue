@@ -3,14 +3,14 @@
     <div class="wrapper">
       <h1 class="contacts-title">Контакты</h1>
       <div class="flex-wrap">
-        <div class="left-column">
-          <p class="left-column-text">
+        <div class="contacts-left">
+          <p class="contacts-left-text">
             368109, Стальское, <br />
             ул. Будет позже, д. пока нет
           </p>
         </div>
-        <div class="mid-column">
-          <p class="mid-column-text">
+        <div class="mid-contacts">
+          <p class="mid-contacts-text">
             <span>Телефон:</span> <br />
             +7 (988) 777-77-77 <br />
             <span>E-mail:</span> zubov.net <br />
@@ -19,8 +19,8 @@
             <span>WhatsApp:</span> +7 (977) 777-77-77
           </p>
         </div>
-        <div class="right-column">
-          <p class="right-column-text">
+        <div class="contacts-right">
+          <p class="contacts-right-text">
             <span>Мы работаем:</span> <br />
             <span>Понедельник-пятница</span> — с 17:00 до 18:00 <br />
             <span>Суббота, воскресение</span> — с 19:00 до 20:00
@@ -28,14 +28,12 @@
         </div>
       </div>
     </div>
-    <div class="map">
-      <iframe
-        src="https://yandex.ru/map-widget/v1/?um=constructor%3A686b9c4dac22827e561c001688405eee622d8e29208df18b63eab3e2225c911e&amp;source=constructor"
-        width="100%"
-        height="450"
-        frameborder="0"
-      ></iframe>
-    </div>
+    <iframe
+      src="https://yandex.ru/map-widget/v1/?um=constructor%3A686b9c4dac22827e561c001688405eee622d8e29208df18b63eab3e2225c911e&amp;source=constructor"
+      width="100%"
+      height="450"
+      frameborder="0"
+    ></iframe>
     <div class="record-contacts">
       <h2 class="record-contacts-title"><a href="#">Записаться на прием</a></h2>
     </div>
@@ -72,20 +70,12 @@ export default {
     display: flex;
     justify-content: space-between;
     margin-bottom: 150px;
+    font-size: 15px;
 
-    .left-column {
-      font-size: 15px;
-    }
-    .mid-column {
-      font-size: 15px;
-    }
-    .mid-column span {
+    .mid-contacts span {
       font-weight: bold;
     }
-    .right-column {
-      font-size: 15px;
-    }
-    .right-column span {
+    .contacts-right span {
       font-weight: bold;
     }
   }
@@ -93,9 +83,8 @@ export default {
 .record-contacts {
   text-align: center;
   font-size: 25px;
-  height: 125px;
   background-color: rgba(0, 4, 255, 0.65);
-  padding-top: 35px;
+  padding: 35px 0;
 }
 .record-contacts a {
   color: #ffffff;
