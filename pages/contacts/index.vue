@@ -10,14 +10,30 @@
           </p>
         </div>
         <div class="mid-contacts">
-          <p class="mid-contacts-text">
-            <span>Телефон:</span> <br />
-            +7 (988) 777-77-77 <br />
-            <span>E-mail:</span> zubov.net <br />
-            <span>Telegram:</span> centerZubov <br />
-            <span>Viber:</span> +7 (988) 777-77-77 <br />
-            <span>WhatsApp:</span> +7 (977) 777-77-77
-          </p>
+          <ul class="mid-contacts-text">
+            <li>
+              <strong>Телефон:</strong>
+              <span class="phone" style="display:block;">
+                <a href="">+7 (988) 777-77-77</a>
+              </span>
+            </li>
+            <li>
+              <strong>E-mail:</strong>
+              <span>admin@zubov.net</span>
+            </li>
+            <li>
+              <strong>Telegram:</strong>
+              <span>centerZubov</span>
+            </li>
+            <li>
+              <strong>Viber:</strong>
+              <span>+7 (977) 777-77-77</span>
+            </li>
+            <li>
+              <strong>WhatsApp:</strong>
+              <span>+7 (977) 777-77-77</span>
+            </li>
+          </ul>
         </div>
         <div class="contacts-right">
           <p class="contacts-right-text">
@@ -37,31 +53,29 @@
     <div class="record-contacts">
       <h2 class="record-contacts-title"><a href="#">Записаться на прием</a></h2>
     </div>
-    <div class="contacts-footer wrapper">
-      <div class="footer-left-column">
-        <p class="left-column-text">
-          368109, Стальское, ул. Будет позже, д. пока нет
-        </p>
-      </div>
-      <div class="footer-right-column">
-        <a href="#" class="right-column-text">Контактная информация</a>
-        <a href="#" class="right-column-text">Правовая информация</a>
-      </div>
-    </div>
+    <app-footer />
   </div>
 </template>
 
 <script>
+import AppFooter from '@/components/main/AppFooter'
+
 export default {
-  name: 'Contacts'
+  name: 'Contacts',
+
+  components: {
+    AppFooter
+  }
 }
 </script>
 
 <style scoped lang="scss">
 .wrapper {
-  margin: 65px 65px 0 65px;
+  padding: 65px 65px 40px;
 
   .contacts-title {
+    line-height: 1em;
+    margin-top: 0;
     font-size: 50px;
     color: rgba(0, 0, 0, 0.8);
   }
@@ -88,21 +102,5 @@ export default {
 }
 .record-contacts a {
   color: #ffffff;
-}
-
-.contacts-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 40px;
-
-  .left-column-text {
-    font-size: 15px;
-    color: rgba(0, 0, 0, 0.63);
-  }
-  .right-column-text {
-    font-size: 15px;
-    color: rgba(0, 0, 0, 0.63);
-    margin-left: 30px;
-  }
 }
 </style>
