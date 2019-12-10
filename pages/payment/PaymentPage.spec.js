@@ -7,7 +7,7 @@ import Component from './index'
 
 Vue.use(Vuetify)
 
-describe('Services', () => {
+describe('PaymentPage', () => {
   let wrapper
 
   beforeEach(() => {

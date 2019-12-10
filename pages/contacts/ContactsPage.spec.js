@@ -7,7 +7,7 @@ import Component from './index'
 
 Vue.use(Vuetify)
 
-describe('Doctors', () => {
+describe('ContactsPage', () => {
   let wrapper
 
   beforeEach(() => {
