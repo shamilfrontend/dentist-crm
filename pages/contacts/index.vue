@@ -47,20 +47,18 @@
           <h2 class="contacts-right-title">
             Мы работаем:
           </h2>
-          <div class="right-text-align">
-            <p>
-              <strong>Понедельник-пятница</strong>
-              <span>
-                — с 17:00 до 18:00
-              </span>
-            </p>
-            <p>
-              <strong>Суббота, воскресение</strong>
-              <span>
-                — с 19:00 до 20:00
-              </span>
-            </p>
-          </div>
+          <p>
+            <strong>Понедельник-пятница</strong>
+            <span>
+              — с 17:00 до 18:00
+            </span>
+          </p>
+          <p>
+            <strong>Суббота, воскресение</strong>
+            <span>
+              — с 19:00 до 20:00
+            </span>
+          </p>
         </div>
       </div>
     </div>
@@ -115,9 +113,9 @@ export default {
         font-size: 20px;
         font-weight: bold;
       }
-      .right-text-align p {
-        margin-bottom: 0;
-      }
+    }
+    .contacts-right p {
+      margin-bottom: 0;
     }
   }
 }
