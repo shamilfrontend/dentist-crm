@@ -19,28 +19,48 @@
             </li>
             <li>
               <strong>E-mail:</strong>
-              <span>admin@zubov.net</span>
+              <span>
+                <a href="">admin@zubov.net</a>
+              </span>
             </li>
             <li>
               <strong>Telegram:</strong>
-              <span>centerZubov</span>
+              <span>
+                <a href="">centerZubov</a>
+              </span>
             </li>
             <li>
               <strong>Viber:</strong>
-              <span>+7 (977) 777-77-77</span>
+              <span>
+                <a href="">+7 (977) 777-77-77</a>
+              </span>
             </li>
             <li>
               <strong>WhatsApp:</strong>
-              <span>+7 (977) 777-77-77</span>
+              <span>
+                <a href="">+7 (977) 777-77-77</a>
+              </span>
             </li>
           </ul>
         </div>
         <div class="contacts-right">
-          <p class="contacts-right-text">
-            <span>Мы работаем:</span> <br />
-            <span>Понедельник-пятница</span> — с 17:00 до 18:00 <br />
-            <span>Суббота, воскресение</span> — с 19:00 до 20:00
-          </p>
+          <h2 class="contacts-right-title">
+            Мы работаем:
+          </h2>
+          <div class="right-text-align">
+            <p>
+              <strong>Понедельник-пятница</strong>
+              <span>
+                — с 17:00 до 18:00
+              </span>
+            </p>
+            <p>
+              <strong>Суббота, воскресение</strong>
+              <span>
+                — с 19:00 до 20:00
+              </span>
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -86,11 +106,18 @@ export default {
     margin-bottom: 150px;
     font-size: 15px;
 
-    .mid-contacts span {
-      font-weight: bold;
+    .mid-contacts-text {
+      list-style: none;
     }
-    .contacts-right span {
-      font-weight: bold;
+
+    .contacts-right {
+      .contacts-right-title {
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .right-text-align p {
+        margin-bottom: 0;
+      }
     }
   }
 }
