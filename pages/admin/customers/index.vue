@@ -42,13 +42,13 @@
       </template>
     </v-simple-table>
 
-    <div class="text-center">
-      <v-pagination
-        v-model="page"
-        :length="customers.length / visible"
-        :total-visible="visible"
-      />
-    </div>
+    <!--    <div class="text-center">-->
+    <!--      <v-pagination-->
+    <!--        v-model="page"-->
+    <!--        :length="customers.length / visible"-->
+    <!--        :total-visible="visible"-->
+    <!--      />-->
+    <!--    </div>-->
 
     <v-snackbar v-model="snackbar" :timeout="3000" :top="true" :right="true">
       {{ notifyText }}

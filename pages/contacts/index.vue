@@ -13,7 +13,7 @@
           <ul class="mid-contacts-text">
             <li>
               <strong>Телефон:</strong>
-              <span class="phone" style="display:block;">
+              <span class="phone">
                 <a href="">+7 (988) 777-77-77</a>
               </span>
             </li>
@@ -68,9 +68,7 @@
       height="450"
       frameborder="0"
     ></iframe>
-    <div class="record-contacts">
-      <h2 class="record-contacts-title"><a href="#">Записаться на прием</a></h2>
-    </div>
+
     <app-footer />
   </div>
 </template>
@@ -109,23 +107,14 @@ export default {
     }
 
     .contacts-right {
-      .contacts-right-title {
+      &-title {
         font-size: 20px;
         font-weight: bold;
       }
-    }
-    .contacts-right p {
-      margin-bottom: 0;
+      p {
+        margin-bottom: 0;
+      }
     }
   }
-}
-.record-contacts {
-  text-align: center;
-  font-size: 25px;
-  background-color: rgba(0, 4, 255, 0.65);
-  padding: 35px 0;
-}
-.record-contacts a {
-  color: #ffffff;
 }
 </style>
