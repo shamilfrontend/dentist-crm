@@ -29,6 +29,9 @@
       <li class="sidebar-item">
         <nuxt-link to="/payment" class="sidebar-link">Оплата услуг</nuxt-link>
       </li>
+      <li class="sidebar-item">
+        <nuxt-link to="/blog" class="sidebar-link">Блог</nuxt-link>
+      </li>
     </ul>
     <div class="record">
       <a @click.prevent="dialog = true" href="#" class="record-link">
