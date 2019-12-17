@@ -3,22 +3,12 @@
     <h1>Блог</h1>
 
     <ul class="blog-list">
-      <li v-for="i in 5" :key="i" class="blog-item">
-        <img
-          src="../../assets/images/blog/new_hardware.jpg"
-          alt="img"
-          class="blog-item__image"
-        />
-        <h2 class="blog-item__title">Мое новое железо на 2019-2020 г.</h2>
-        <p class="blog-item__text">
-          В этой статье поделюсь с вами списком своего оборудования, которое
-          буду использовать для работы в ближайшем будущем. Начну с того, что
-          последние несколько лет я работал за моноблоком (монитор и все
-          компоненты в одном корпусе) Apple iMac 27 в паре со вторым дисплеем
-          Apple Cinema, также в 27 дюймов. На заднем плане этой фотографии
-          хорошо видны и iMac […]
-        </p>
-        <button class="blog-item__btn">Читать</button>
+      <li v-for="post in posts" :key="post._id" class="blog-item">
+        <img :src="post.imageUrl" alt="img" class="blog-item__image" />
+        <h2 class="blog-item__title">{{ post.title }}</h2>
+        <button class="blog-item__btn" @click="handleOpenPostClick(post._id)">
+          Читать
+        </button>
       </li>
     </ul>
   </div>
@@ -26,7 +16,20 @@
 
 <script>
 export default {
-  name: 'BlogPage'
+  name: 'BlogPage',
+
+  async asyncData({ $axios }) {
+    const posts = await $axios.$get('/api/v1/post')
+    return {
+      posts
+    }
+  },
+
+  methods: {
+    handleOpenPostClick(id) {
+      this.$router.push(`/blog/${id}`)
+    }
+  }
 }
 </script>
 
@@ -38,13 +41,14 @@ $margin-bottom: 12px;
 .blog-list {
   @include list-style-clear;
 
-  display: grid;
-  grid-template-columns: 50% 50%;
-  grid-column-gap: 20px;
-  grid-row-gap: 40px;
+  columns: 3;
+  column-gap: 20px;
 }
 
 .blog-item {
+  break-inside: avoid;
+  margin-bottom: 50px;
+
   &__image {
     display: block;
     width: 100%;

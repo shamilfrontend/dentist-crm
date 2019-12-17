@@ -11,10 +11,12 @@ app.use(bodyParser.json())
 // routes
 const authRoutes = require('./routes/auth.routes')
 const customerRoutes = require('./routes/customer.routes')
+const postRoutes = require('./routes/post.routes')
 
 // router init
 app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/customer', customerRoutes)
+app.use('/api/v1/post', postRoutes)
 
 // DB connect
 mongoose

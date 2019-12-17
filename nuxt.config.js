@@ -45,7 +45,7 @@ module.exports = {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [],
+  plugins: ['~/plugins/tiptap-vuetify.js'],
   /*
    ** Nuxt.js dev-modules
    */
@@ -92,9 +92,8 @@ module.exports = {
    ** Build configuration
    */
   build: {
-    /*
-     ** You can extend webpack config here
-     */
+    transpile: ['vuetify/lib', 'tiptap-vuetify'],
+
     extend(config, ctx) {}
   }
 }
