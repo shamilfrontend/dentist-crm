@@ -1,10 +1,10 @@
 const { Router } = require('express')
+const { getAll, create, getById } = require('../controllers/post.controller')
+
 const router = Router()
 
-const controller = require('../controllers/post.controller')
-
-router.get('/', controller.getAll)
-router.post('/', controller.create)
-router.get('/:id', controller.getById)
+router.get('/', getAll)
+router.post('/', create)
+router.get('/:id', getById)
 
 module.exports = router

@@ -8,10 +8,6 @@ const customerSchema = new Schema({
   phone: {
     type: String,
     required: true
-  },
-  imageUrl: {
-    type: String,
-    required: true
   }
 })
 

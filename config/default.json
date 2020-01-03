@@ -1,0 +1,4 @@
+{
+  "mongoUrl": "mongodb://shamilfrontend:shamilfrontend123@ds029939.mlab.com:29939/dentist-stalsk-crm",
+  "jwtSecret": "Dentist-Muslim"
+}

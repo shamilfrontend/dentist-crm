@@ -1,6 +1,5 @@
 const { model, Schema } = require('mongoose')
 
-// создаем модель блога
 const postSchema = new Schema({
   imageUrl: {
     type: String,

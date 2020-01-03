@@ -72,8 +72,7 @@ export default {
 $padding-indent: 20px;
 
 .login-page {
-  background-color: var(--color-dark-gray);
-  color: #fff;
+  color: #000;
 
   &__title {
     margin: 0;
