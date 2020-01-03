@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-content>
-      <v-container class="fill-height" fluid>
+      <v-container class="fill-height">
         <v-row align="center" justify="center">
           <v-col cols="12" sm="8" md="4">
             <nuxt />
@@ -14,27 +14,6 @@
 
 <script>
 export default {
-  name: 'EmptyLayout',
-
-  data() {
-    return {
-      tabs: [
-        {
-          link: '/login',
-          name: 'Авторизация'
-        },
-        {
-          link: '/register',
-          name: 'Регистрация'
-        }
-      ]
-    }
-  }
+  name: 'EmptyLayout'
 }
 </script>
-
-<style lang="scss" scoped>
-.empty-tabs {
-  margin-bottom: 20px;
-}
-</style>

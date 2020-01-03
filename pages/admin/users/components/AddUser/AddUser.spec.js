@@ -7,7 +7,7 @@ import Component from './index'
 
 Vue.use(Vuetify)
 
-describe('AdminStaff', () => {
+describe('AddUser', () => {
   let wrapper
 
   beforeEach(() => {

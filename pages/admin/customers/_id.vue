@@ -1,15 +1,19 @@
 <template>
-  <div>
-    <v-breadcrumbs :items="items" divider=">" />
-    <v-container fluid>
-      <v-row>
-        <v-col cols="3">
-          <img :src="customer.imageUrl" class="profile" alt="profile" />
-        </v-col>
-        <v-col cols="9">
-          <v-row class="mb-5">
-            <v-col cols="12">
-              <h3 class="section-title">Контактная информация</h3>
+  <v-container class="customer-detail" fluid>
+    <v-row>
+      <v-col cols="3">
+        <img
+          :draggable="false"
+          src="/user-avatar.png"
+          class="profile"
+          alt="profile"
+        />
+      </v-col>
+      <v-col cols="9">
+        <v-row class="mb-5">
+          <v-col cols="12">
+            <div class="customer-block">
+              <h3 class="customer-block__title">Контактная информация</h3>
               <v-simple-table>
                 <template v-slot:default>
                   <tr>
@@ -22,65 +26,254 @@
                   </tr>
                 </template>
               </v-simple-table>
-            </v-col>
-            <v-col cols="12">
-              <h3 class="section-title">Зубы</h3>
-              <button>1</button>
-              <button>2</button>
-              <button>3</button>
-              <button>4</button>
-              <button>5</button>
-              <button>6</button>
-              <button>7</button>
-              <button>8</button>
-              <button>9</button>
-              <button>10</button>
-              <button>11</button>
-              <button>12</button>
-              <button>13</button>
-              <button>14</button>
-              <button>15</button>
-              <button>16</button>
-            </v-col>
-            <v-col cols="12">
-              <h3 class="section-title">История посещений</h3>
-            </v-col>
-            <v-col cols="12">
-              <h3 class="section-title">Снимки рентгена</h3>
-              <ul class="roentgen-photos">
-                <li v-for="image in 6" :key="image" class="roentgen-photo">
-                  <img
-                    :src="require(`./img/roentgen/${image}.jpg`)"
-                    alt="roentgen"
-                  />
-                </li>
+            </div>
+          </v-col>
+
+          <v-col cols="12">
+            <div class="customer-block">
+              <h3 class="customer-block__title">Информация по зубам</h3>
+              <div class="tooths">
+                <h4>Верхние зубы</h4>
+                <div class="tooths__buttons">
+                  <div v-for="(item, index) in tooths.top" :key="index">
+                    <v-tooltip v-if="item.active" top>
+                      <template v-slot:activator="{ on }">
+                        <v-btn v-on="on" color="primary" icon>
+                          <v-icon>mdi-tooth</v-icon>
+                        </v-btn>
+                      </template>
+                      <div v-for="(text, i) in item.text" :key="i">
+                        {{ text }}
+                      </div>
+                    </v-tooltip>
+                    <v-btn v-else icon>
+                      <v-icon>mdi-tooth</v-icon>
+                    </v-btn>
+                  </div>
+                </div>
+              </div>
+              <div class="tooths">
+                <h4>Нижние зубы</h4>
+                <div class="tooths__buttons">
+                  <div v-for="(item, index) in tooths.bottom" :key="index">
+                    <v-tooltip v-if="item.active" top>
+                      <template v-slot:activator="{ on }">
+                        <v-btn v-on="on" color="primary" icon>
+                          <v-icon>mdi-tooth</v-icon>
+                        </v-btn>
+                      </template>
+                      <div v-for="(text, i) in item.text" :key="i">
+                        {{ text }}
+                      </div>
+                    </v-tooltip>
+                    <v-btn v-else icon>
+                      <v-icon>mdi-tooth</v-icon>
+                    </v-btn>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </v-col>
+
+          <v-col cols="12">
+            <div class="customer-block">
+              <h3 class="customer-block__title">История посещений</h3>
+              <v-btn color="primary">Добавить</v-btn>
+              <ul class="visits">
+                <li>Был(а) 11.04.2018</li>
+                <li>Был(а) 19.08.2017</li>
               </ul>
-            </v-col>
-          </v-row>
-        </v-col>
-      </v-row>
-    </v-container>
-  </div>
+            </div>
+          </v-col>
+
+          <v-col cols="12">
+            <div class="customer-block">
+              <h3 class="customer-block__title">Снимки рентгена</h3>
+              <v-file-input multiple label="Добавить снимок" />
+
+              <rentgen-gallery :photos="photos" class="roentgen-photos" />
+            </div>
+          </v-col>
+        </v-row>
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
 
 <script>
+import RentgenGallery from './components/RentgenGallery'
+
 export default {
   name: 'Customer',
 
+  components: {
+    RentgenGallery
+  },
+
   layout: 'admin',
 
-  computed: {
-    items() {
-      return [
+  data() {
+    return {
+      tooths: {
+        top: [
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: true,
+            text: [
+              'Лечили от кариеса',
+              'Лечили от кариеса 2',
+              'Лечили от кариеса 3'
+            ]
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          }
+        ],
+        bottom: [
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: true,
+            text: [
+              'Лечили от кариеса',
+              'Лечили от кариеса 2',
+              'Лечили от кариеса 3'
+            ]
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          },
+          {
+            active: false,
+            text: ''
+          }
+        ]
+      },
+      photos: [
         {
-          text: 'Клиенты',
-          disabled: false,
-          href: '/admin/customers'
+          url: '/rentgen/1.jpg'
         },
         {
-          text: this.$route.params.id,
-          disabled: true,
-          href: ''
+          url: '/rentgen/2.jpg'
+        },
+        {
+          url: '/rentgen/3.jpg'
+        },
+        {
+          url: '/rentgen/4.jpg'
+        },
+        {
+          url: '/rentgen/5.jpg'
+        },
+        {
+          url: '/rentgen/6.jpg'
         }
       ]
     }
@@ -98,24 +291,57 @@ export default {
 <style lang="scss" scoped>
 .profile {
   display: block;
-  width: 200px;
+  width: 100%;
+  height: auto;
   margin: 0 auto;
   border-radius: 50%;
 }
 
-.section-title {
-  margin-bottom: 15px;
-  font-size: 22px;
+.customer-block {
+  padding: 10px 15px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+
+  &__title {
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+}
+
+.tooths {
+  margin-bottom: 10px;
+
+  &__buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+  }
+
+  &__button {
+    &_active {
+      .mdi-tooth::before {
+        color: #1976d2;
+      }
+    }
+  }
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
+.visits {
+  margin-top: 15px;
+
+  li {
+    margin-bottom: 10px;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
 }
 
 .roentgen-photos {
-  columns: 3;
-  column-gap: 20px;
-  padding-left: 0;
-}
-
-.roentgen-photo {
-  list-style: none;
-  margin-bottom: 10px;
+  margin-top: 15px;
 }
 </style>
