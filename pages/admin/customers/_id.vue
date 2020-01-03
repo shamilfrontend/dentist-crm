@@ -32,40 +32,13 @@
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">Информация по зубам</h3>
-              <div class="tooths">
-                <h4>Верхние зубы</h4>
-                <div class="tooths__buttons">
-                  <div v-for="(item, index) in tooths.top" :key="index">
-                    <v-tooltip v-if="item.active" top>
-                      <template v-slot:activator="{ on }">
-                        <v-btn v-on="on" color="primary" icon>
-                          <v-icon>mdi-tooth</v-icon>
-                        </v-btn>
-                      </template>
-                      <div v-for="(text, i) in item.text" :key="i">
-                        {{ text }}
-                      </div>
-                    </v-tooltip>
-                    <v-btn v-else icon>
+              <div class="teeth">
+                <div class="teeth__buttons">
+                  <div v-for="item in customer.teeth" :key="item.id">
+                    <span class="teeth__number">{{ item.id }}</span>
+                    <v-btn v-if="item.active" color="primary" icon>
                       <v-icon>mdi-tooth</v-icon>
                     </v-btn>
-                  </div>
-                </div>
-              </div>
-              <div class="tooths">
-                <h4>Нижние зубы</h4>
-                <div class="tooths__buttons">
-                  <div v-for="(item, index) in tooths.bottom" :key="index">
-                    <v-tooltip v-if="item.active" top>
-                      <template v-slot:activator="{ on }">
-                        <v-btn v-on="on" color="primary" icon>
-                          <v-icon>mdi-tooth</v-icon>
-                        </v-btn>
-                      </template>
-                      <div v-for="(text, i) in item.text" :key="i">
-                        {{ text }}
-                      </div>
-                    </v-tooltip>
                     <v-btn v-else icon>
                       <v-icon>mdi-tooth</v-icon>
                     </v-btn>
@@ -78,10 +51,13 @@
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">История посещений</h3>
-              <v-btn color="primary">Добавить</v-btn>
+              <v-btn @click="handleVisitHistoryAdd" color="primary">
+                Добавить
+              </v-btn>
               <ul class="visits">
-                <li>Был(а) 11.04.2018</li>
-                <li>Был(а) 19.08.2017</li>
+                <li v-for="(item, index) in customer.visits" :key="index">
+                  Был(а) <strong>{{ item.date | date('date') }}</strong>
+                </li>
               </ul>
             </div>
           </v-col>
@@ -89,9 +65,19 @@
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">Снимки рентгена</h3>
-              <v-file-input multiple label="Добавить снимок" />
+              <v-row>
+                <v-col>
+                  <v-file-input multiple label="Добавить снимок" />
+                </v-col>
+                <v-col cols="3">
+                  <v-btn color="primary">Добавить</v-btn>
+                </v-col>
+              </v-row>
 
-              <rentgen-gallery :photos="photos" class="roentgen-photos" />
+              <rentgen-gallery
+                :photos="customer.rentgenImages"
+                class="roentgen-photos"
+              />
             </div>
           </v-col>
         </v-row>
@@ -114,149 +100,8 @@ export default {
 
   data() {
     return {
-      tooths: {
-        top: [
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: true,
-            text: [
-              'Лечили от кариеса',
-              'Лечили от кариеса 2',
-              'Лечили от кариеса 3'
-            ]
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          }
-        ],
-        bottom: [
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: true,
-            text: [
-              'Лечили от кариеса',
-              'Лечили от кариеса 2',
-              'Лечили от кариеса 3'
-            ]
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          },
-          {
-            active: false,
-            text: ''
-          }
-        ]
-      },
-      photos: [
+      date: new Date().toISOString().substr(0, 10),
+      rentgenImages: [
         {
           url: '/rentgen/1.jpg'
         },
@@ -284,6 +129,14 @@ export default {
     return {
       customer
     }
+  },
+
+  methods: {
+    async handleVisitHistoryAdd() {
+      await this.$axios.$post('/api/v1/visits', {
+        customerId: this.customer._id
+      })
+    }
   }
 }
 </script>
@@ -307,13 +160,20 @@ export default {
   }
 }
 
-.tooths {
+.teeth {
   margin-bottom: 10px;
 
   &__buttons {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    grid-row-gap: 10px;
     margin-top: 5px;
+    text-align: center;
+  }
+
+  &__number {
+    display: block;
+    text-align: center;
   }
 
   &__button {

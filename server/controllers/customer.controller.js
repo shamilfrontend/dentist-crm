@@ -26,9 +26,12 @@ const getAll = async (req, res) => {
 const getById = async (req, res) => {
   try {
     // eslint-disable-next-line handle-callback-err
-    await Customer.findById(req.params.id).exec((error, customer) => {
-      res.status(200).json(customer)
-    })
+    await Customer.findById(req.params.id)
+      .populate('visits')
+      // eslint-disable-next-line handle-callback-err
+      .exec((error, customer) => {
+        res.status(200).json(customer)
+      })
   } catch (e) {
     res.status(500).json(e)
   }

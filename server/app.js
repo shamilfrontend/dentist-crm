@@ -7,6 +7,7 @@ const config = require('config')
 const authRoutes = require('./routes/user.routes')
 const customerRoutes = require('./routes/customer.routes')
 const postRoutes = require('./routes/post.routes')
+const visitsRoutes = require('./routes/visits.routes')
 
 // init app
 const app = express()
@@ -19,6 +20,7 @@ app.use(bodyParser.json())
 app.use('/api/v1/user', authRoutes)
 app.use('/api/v1/customer', customerRoutes)
 app.use('/api/v1/post', postRoutes)
+app.use('/api/v1/visits', visitsRoutes)
 
 // DB connect
 mongoose

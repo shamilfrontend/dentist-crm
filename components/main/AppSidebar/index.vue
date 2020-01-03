@@ -33,21 +33,26 @@
         <nuxt-link to="/blog" class="sidebar-link">Блог</nuxt-link>
       </li>
     </ul>
+
     <div class="record">
       <a @click.prevent="dialog = true" href="#" class="record-link">
         Записаться <br />на приём
       </a>
     </div>
+
     <div class="phone">
       <a href="tel:+79880009988" class="sidebar-info-tel">+7 (988) 000-99-88</a>
     </div>
+
     <div class="social"></div>
+
     <div class="copyright">
       <p>
         1997—2019 &copy; АГАМИ <br />
         Стоматологическая клиника
       </p>
     </div>
+
     <v-dialog v-model="dialog" persistent max-width="600px">
       <v-card>
         <v-card-title>
@@ -65,10 +70,9 @@
             </v-row>
           </v-container>
         </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn @click="dialog = false" color="error" text>Отмена</v-btn>
-          <v-btn @click="dialog = false" color="primary" text>Записаться</v-btn>
+        <v-card-actions class="button-group">
+          <v-btn @click="dialog = false" color="error">Отмена</v-btn>
+          <v-btn @click="dialog = false" color="primary">Записаться</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -78,8 +82,6 @@
 <script>
 export default {
   name: 'AppSidebar',
-
-  layout: 'default',
 
   data: () => ({
     dialog: false
@@ -138,6 +140,11 @@ $text-color: #fff;
     font-weight: 600;
     line-height: normal;
   }
+}
+
+.button-group {
+  justify-content: center;
+  padding: 0 10px 20px;
 }
 
 .copyright {
