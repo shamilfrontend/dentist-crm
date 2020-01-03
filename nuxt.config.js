@@ -45,7 +45,14 @@ module.exports = {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: ['~/plugins/light-gallery.client', '~/plugins/tiptap-vuetify.js'],
+  plugins: [
+    '@/plugins/globals',
+    {
+      src: '~/plugins/light-gallery.client',
+      ssr: false
+    },
+    '~/plugins/tiptap-vuetify.js'
+  ],
   /*
    ** Nuxt.js dev-modules
    */

@@ -1,7 +1,7 @@
 <template>
   <div class="rentgen-gallery">
     <LightGallery
-      :images="images"
+      :images="photos"
       :index="index"
       :disable-scroll="true"
       @close="index = null"
