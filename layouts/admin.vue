@@ -14,15 +14,7 @@
       <nuxt />
     </v-content>
 
-    <v-snackbar
-      v-model="notify.shown"
-      :timeout="3000"
-      :color="notify.color"
-      :top="true"
-      :right="true"
-    >
-      {{ notify.text }}
-    </v-snackbar>
+    <notifications group="admin" />
   </v-app>
 </template>
 
@@ -40,18 +32,6 @@ export default {
 
   data: () => ({
     drawer: null
-  }),
-
-  computed: {
-    notify() {
-      return {
-        shown: true,
-        color: 'success',
-        text: 'Yes!'
-      }
-    }
-  },
-
-  watch: {}
+  })
 }
 </script>

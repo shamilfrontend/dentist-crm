@@ -26,13 +26,13 @@
             <td width="200px">
               <div class="button-group">
                 <v-btn
-                  @click="handleOpenClientClick(item._id)"
+                  @click="handleOpenClick(item._id)"
                   color="primary"
                   class="mb-2"
                 >
                   Открыть
                 </v-btn>
-                <v-btn @click="handleDeleteClientClick(item._id)" color="error">
+                <v-btn @click="handleDeleteClick(item._id)" color="error">
                   Удалить
                 </v-btn>
               </div>
@@ -41,10 +41,6 @@
         </tbody>
       </template>
     </v-simple-table>
-
-    <v-snackbar v-model="snackbar" :timeout="3000" :top="true" :right="true">
-      {{ notifyText }}
-    </v-snackbar>
   </div>
 </template>
 
@@ -62,15 +58,6 @@ export default {
 
   data() {
     return {
-      notify: {
-        shown: false,
-        text: '',
-        color: ''
-      },
-      snackbar: false,
-      notifyText: '',
-      color: '',
-      timeout: 30000,
       customers: []
     }
   },
@@ -83,17 +70,28 @@ export default {
   },
 
   methods: {
-    handleOpenClientClick(id) {
+    handleOpenClick(id) {
       this.$router.push(`/admin/customers/${id}`)
     },
-    async handleDeleteClientClick(id) {
-      // отправь запрос удаления и получи результат сообщения
-      const { message } = await this.$axios.$delete(`/api/v1/customer/${id}`)
-      // отфильтровать всех кроме удаленного
-      this.customers = this.customers.filter((customer) => customer._id !== id)
-      // уведомление
-      this.notifyText = message
-      this.snackbar = true
+    async handleDeleteClick(id) {
+      try {
+        const { message } = await this.$axios.$delete(`/api/v1/customer/${id}`)
+        this.customers = this.customers.filter(
+          (customer) => customer._id !== id
+        )
+
+        this.$notify({
+          group: 'admin',
+          type: 'success',
+          text: message
+        })
+      } catch (e) {
+        this.$notify({
+          group: 'admin',
+          type: 'error',
+          text: 'Ошибка при удалении клиента'
+        })
+      }
     },
     handleAfterAddCustomer(newCustomer) {
       this.customers.push(newCustomer)

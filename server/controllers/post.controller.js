@@ -28,7 +28,6 @@ const getById = async (req, res) => {
   try {
     // eslint-disable-next-line handle-callback-err
     await Post.findById(req.params.id).exec((error, post) => {
-      console.log('post', post)
       res.status(200).json(post)
     })
   } catch (e) {

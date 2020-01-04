@@ -36,7 +36,8 @@
     "mongoose": "^5.7.11",
     "nuxt": "^2.0.0",
     "tiptap-vuetify": "^2.8.0",
-    "vue-light-gallery": "^1.0.1"
+    "vue-light-gallery": "^1.0.1",
+    "vue-notification": "^1.3.20"
   },
   "devDependencies": {
     "@nuxtjs/eslint-config": "^1.0.1",

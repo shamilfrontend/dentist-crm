@@ -31,16 +31,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-
-    <v-snackbar
-      v-model="snackbar"
-      :timeout="3000"
-      :color="snackbarColor"
-      :top="true"
-      :right="true"
-    >
-      {{ snackbarMessage }}
-    </v-snackbar>
   </div>
 </template>
 
@@ -51,9 +41,6 @@ export default {
   data() {
     return {
       isDialogShown: false,
-      snackbar: false,
-      snackbarColor: '',
-      snackbarMessage: '',
       formData: {
         name: '',
         phone: ''
@@ -69,19 +56,23 @@ export default {
           this.formData
         )
 
-        this.snackbarColor = 'success'
-        this.snackbarMessage = 'Клиент успешно добавлен'
-        this.snackbar = true
-
         this.$emit('after-add-customer', customer)
 
         this.isDialogShown = false
 
+        this.$notify({
+          group: 'admin',
+          type: 'success',
+          text: 'Клиент успешно добавлен'
+        })
+
         this.clearFormData()
       } catch (e) {
-        this.snackbarColor = 'error'
-        this.snackbarMessage = 'Ошибка при добавлении клиента'
-        this.snackbar = true
+        this.$notify({
+          group: 'admin',
+          type: 'error',
+          text: 'Ошибка при добавлении клиента'
+        })
       }
     },
 

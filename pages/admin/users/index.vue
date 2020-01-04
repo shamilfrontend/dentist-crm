@@ -32,16 +32,6 @@
             </td>
           </tr>
         </tbody>
-
-        <v-snackbar
-          v-model="notify.shown"
-          :timeout="3000"
-          :color="notify.color"
-          :top="true"
-          :right="true"
-        >
-          {{ notify.text }}
-        </v-snackbar>
       </template>
     </v-simple-table>
   </div>
@@ -61,12 +51,6 @@ export default {
 
   data() {
     return {
-      notify: {
-        shown: false,
-        text: '',
-        color: ''
-      },
-      timeout: 30000,
       users: []
     }
   },
@@ -83,13 +67,17 @@ export default {
       try {
         const { message } = await this.$axios.$delete(`/api/v1/user/${id}`)
         this.users = this.users.filter((user) => user._id !== id)
-        this.notify.text = message
-        this.notify.color = 'success'
-        this.notify.shown = true
+        this.$notify({
+          group: 'admin',
+          type: 'success',
+          text: message
+        })
       } catch (e) {
-        this.notify.text = e.message
-        this.notify.color = 'error'
-        this.notify.shown = true
+        this.$notify({
+          group: 'admin',
+          type: 'error',
+          text: e.message
+        })
       }
     },
 

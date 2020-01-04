@@ -43,3 +43,18 @@ img {
 .ProseMirror {
   min-height: 350px;
 }
+
+.vue-notification-group {
+  top: 10px !important;
+  right: 5px !important;
+
+  .notification-title {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .notification-content {
+    font-weight: 400;
+    font-size: 14px;
+  }
+}
