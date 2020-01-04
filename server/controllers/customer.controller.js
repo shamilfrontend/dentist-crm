@@ -39,9 +39,10 @@ const getById = async (req, res) => {
 
 const update = async (req, res) => {
   const $set = {
+    imageUrl: req.body.imageUrl,
     name: req.body.name,
     phone: req.body.phone,
-    imageUrl: req.body.imageUrl
+    teeth: req.body.teeth
   }
 
   try {

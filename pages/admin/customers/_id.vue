@@ -1,83 +1,54 @@
 <template>
   <v-container class="customer-detail" fluid>
     <v-row>
-      <v-col cols="3">
+      <v-col cols="12" sm="3">
         <img
           :draggable="false"
           src="/user-avatar.png"
-          class="profile"
+          class="customer-detail__profile"
           alt="profile"
         />
       </v-col>
-      <v-col cols="9">
+
+      <v-col cols="12" sm="9">
         <v-row class="mb-5">
           <v-col cols="12">
             <div class="customer-block">
-              <h3 class="customer-block__title">Контактная информация</h3>
-              <v-simple-table>
-                <template v-slot:default>
-                  <tr>
-                    <th class="text-left">Имя</th>
-                    <th class="text-left">Телефон</th>
-                  </tr>
-                  <tr>
-                    <td>{{ customer.name }}</td>
-                    <td>{{ customer.phone }}</td>
-                  </tr>
-                </template>
-              </v-simple-table>
+              <h3 class="customer-block__title">Основная информация</h3>
+              <main-info :name="customer.name" :phone="customer.phone" />
             </div>
           </v-col>
 
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">Информация по зубам</h3>
-              <div class="teeth">
-                <div class="teeth__buttons">
-                  <div v-for="item in customer.teeth" :key="item.id">
-                    <span class="teeth__number">{{ item.id }}</span>
-                    <v-btn v-if="item.active" color="primary" icon>
-                      <v-icon>mdi-tooth</v-icon>
-                    </v-btn>
-                    <v-btn v-else icon>
-                      <v-icon>mdi-tooth</v-icon>
-                    </v-btn>
-                  </div>
-                </div>
-              </div>
+
+              <teeth-info
+                :teeth-list="teethList"
+                :customer-id="customer._id"
+                :customer-name="customer.name"
+                :customer-phone="customer.phone"
+              />
             </div>
           </v-col>
 
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">История посещений</h3>
-              <v-btn @click="handleVisitHistoryAdd" color="primary">
-                Добавить
-              </v-btn>
-              <ul class="visits">
-                <li v-for="(item, index) in customer.visits" :key="index">
-                  Был(а) <strong>{{ item.date | date('date') }}</strong>
-                </li>
-              </ul>
+
+              <visit-history
+                :customer-id="customer._id"
+                :visits="customer.visits"
+                @after-add-visit="handleVisitAdd"
+              />
             </div>
           </v-col>
 
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">Снимки рентгена</h3>
-              <v-row>
-                <v-col>
-                  <v-file-input multiple label="Добавить снимок" />
-                </v-col>
-                <v-col cols="3">
-                  <v-btn color="primary">Добавить</v-btn>
-                </v-col>
-              </v-row>
 
-              <rentgen-gallery
-                :photos="customer.rentgenImages"
-                class="roentgen-photos"
-              />
+              <x-ray-pictures :photos="customer.xRayImages" class="mt-5" />
             </div>
           </v-col>
         </v-row>
@@ -87,40 +58,26 @@
 </template>
 
 <script>
-import RentgenGallery from './components/RentgenGallery'
+import MainInfo from './components/MainInfo'
+import TeethInfo from './components/TeethInfo'
+import VisitHistory from './components/VisitHistory'
+import XRayPictures from './components/XRayPictures'
 
 export default {
   name: 'Customer',
 
   components: {
-    RentgenGallery
+    MainInfo,
+    TeethInfo,
+    VisitHistory,
+    XRayPictures
   },
 
   layout: 'admin',
 
-  data() {
-    return {
-      date: new Date().toISOString().substr(0, 10),
-      rentgenImages: [
-        {
-          url: '/rentgen/1.jpg'
-        },
-        {
-          url: '/rentgen/2.jpg'
-        },
-        {
-          url: '/rentgen/3.jpg'
-        },
-        {
-          url: '/rentgen/4.jpg'
-        },
-        {
-          url: '/rentgen/5.jpg'
-        },
-        {
-          url: '/rentgen/6.jpg'
-        }
-      ]
+  computed: {
+    teethList() {
+      return JSON.parse(this.customer.teeth)
     }
   },
 
@@ -132,22 +89,22 @@ export default {
   },
 
   methods: {
-    async handleVisitHistoryAdd() {
-      await this.$axios.$post('/api/v1/visits', {
-        customerId: this.customer._id
-      })
+    handleVisitAdd(visit) {
+      this.customer.visits.push(visit)
     }
   }
 }
 </script>
 
 <style lang="scss" scoped>
-.profile {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 50%;
+.customer-detail {
+  &__profile {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 50%;
+  }
 }
 
 .customer-block {
@@ -158,50 +115,5 @@ export default {
     margin-bottom: 10px;
     font-size: 22px;
   }
-}
-
-.teeth {
-  margin-bottom: 10px;
-
-  &__buttons {
-    display: grid;
-    grid-template-columns: repeat(16, 1fr);
-    grid-row-gap: 10px;
-    margin-top: 5px;
-    text-align: center;
-  }
-
-  &__number {
-    display: block;
-    text-align: center;
-  }
-
-  &__button {
-    &_active {
-      .mdi-tooth::before {
-        color: #1976d2;
-      }
-    }
-  }
-
-  &:last-of-type {
-    margin-bottom: 0;
-  }
-}
-
-.visits {
-  margin-top: 15px;
-
-  li {
-    margin-bottom: 10px;
-
-    &:last-of-type {
-      margin-bottom: 0;
-    }
-  }
-}
-
-.roentgen-photos {
-  margin-top: 15px;
 }
 </style>

@@ -44,84 +44,79 @@
                 label="Выберите роль"
               />
             </v-col>
-            <v-col cols12>
-              <pre>{{ formData }}</pre>
-            </v-col>
           </v-row>
         </v-container>
         <v-card-actions class="button-group">
           <v-btn @click="isDialogShown = false" color="error">Закрыть</v-btn>
-          <v-btn @click="handleAddStaffClick" color="primary">
+          <v-btn
+            @click="handleAddUserClick"
+            :loading="isLoading"
+            color="primary"
+          >
             Добавить
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-
-    <v-snackbar
-      v-model="snackbar"
-      :timeout="3000"
-      :color="snackbarColor"
-      :top="true"
-      :right="true"
-    >
-      {{ snackbarMessage }}
-    </v-snackbar>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'AddStaff',
+  name: 'AddUser',
 
-  data() {
-    return {
-      isDialogShown: false,
-      snackbar: false,
-      snackbarColor: '',
-      snackbarMessage: '',
-      rolesList: [
-        {
-          text: 'Администратор',
-          value: 'admin'
-        },
-        {
-          text: 'Менеджер',
-          value: 'manager'
-        }
-      ],
-      formData: {
-        email: '',
-        password: '',
-        name: '',
-        phone: '',
-        role: ''
+  data: () => ({
+    isLoading: false,
+    isDialogShown: false,
+    rolesList: [
+      {
+        text: 'Администратор',
+        value: 'admin'
+      },
+      {
+        text: 'Менеджер',
+        value: 'manager'
       }
+    ],
+    formData: {
+      email: '',
+      password: '',
+      name: '',
+      phone: '',
+      role: ''
     }
-  },
+  }),
 
   methods: {
-    async handleAddStaffClick() {
+    async handleAddUserClick() {
       try {
+        this.isLoading = true
+
         const user = await this.$axios.$post(
           '/api/v1/user/create',
           this.formData
         )
 
-        this.snackbarColor = 'success'
-        this.snackbarMessage = 'Клиент успешно добавлен'
-        this.snackbar = true
-
         this.$emit('after-add-user', user)
+
+        this.$notify({
+          group: 'admin',
+          type: 'success',
+          text: 'Сотрудник успешно добавлен'
+        })
 
         this.isDialogShown = false
 
         this.clearFormData()
       } catch (e) {
-        this.snackbarColor = 'error'
-        this.snackbarMessage = 'Ошибка при добавлении сотрудника'
-        this.snackbar = true
+        this.$notify({
+          group: 'admin',
+          type: 'error',
+          text: 'Ошибка при добавлении сотрудника'
+        })
       }
+
+      this.isLoading = false
     },
 
     clearFormData() {

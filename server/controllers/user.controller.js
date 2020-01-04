@@ -99,4 +99,19 @@ const create = async (req, res) => {
   }
 }
 
-module.exports = { getAll, login, create }
+const remove = async (req, res) => {
+  try {
+    await User.deleteOne({
+      _id: req.params.id
+    })
+    res.json({
+      message: 'Успешно удалено'
+    })
+  } catch (e) {
+    res.status(500).json({
+      message: 'Что-то пошло не так'
+    })
+  }
+}
+
+module.exports = { getAll, login, create, remove }

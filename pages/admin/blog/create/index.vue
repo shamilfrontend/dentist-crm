@@ -52,41 +52,39 @@ export default {
     TiptapVuetify
   },
 
-  data() {
-    return {
-      extensions: [
-        History,
-        Blockquote,
-        Link,
-        Underline,
-        Strike,
-        Italic,
-        ListItem, // if you need to use a list (BulletList, OrderedList)
-        BulletList,
-        OrderedList,
-        Image,
-        [
-          Heading,
-          {
-            // Options that fall into the tiptap's extension
-            options: {
-              levels: [1, 2, 3]
-            }
+  data: () => ({
+    extensions: [
+      History,
+      Blockquote,
+      Link,
+      Underline,
+      Strike,
+      Italic,
+      ListItem, // if you need to use a list (BulletList, OrderedList)
+      BulletList,
+      OrderedList,
+      Image,
+      [
+        Heading,
+        {
+          // Options that fall into the tiptap's extension
+          options: {
+            levels: [1, 2, 3]
           }
-        ],
-        Bold,
-        Link,
-        Code,
-        HorizontalRule,
-        Paragraph,
-        HardBreak // line break on Shift + Ctrl + Enter
+        }
       ],
-      form: {
-        title: '',
-        text: ''
-      }
+      Bold,
+      Link,
+      Code,
+      HorizontalRule,
+      Paragraph,
+      HardBreak // line break on Shift + Ctrl + Enter
+    ],
+    form: {
+      title: '',
+      text: ''
     }
-  },
+  }),
 
   methods: {
     handleCreatePostClick() {

@@ -2,9 +2,10 @@ const Visits = require('../models/visits.model')
 const Customer = require('../models/customer.model')
 
 module.exports.create = async (req, res) => {
-  const { customerId } = req.body
+  const { date, customerId } = req.body
   try {
     const visits = new Visits({
+      date,
       customerId
     })
 

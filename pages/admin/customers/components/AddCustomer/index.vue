@@ -25,22 +25,16 @@
         </v-container>
         <v-card-actions class="button-group">
           <v-btn @click="isDialogShown = false" color="error">Закрыть</v-btn>
-          <v-btn @click="handleAddCustomerClick" color="primary">
+          <v-btn
+            @click="handleAddCustomerClick"
+            :loading="isLoading"
+            color="primary"
+          >
             Добавить
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-
-    <v-snackbar
-      v-model="snackbar"
-      :timeout="3000"
-      :color="snackbarColor"
-      :top="true"
-      :right="true"
-    >
-      {{ snackbarMessage }}
-    </v-snackbar>
   </div>
 </template>
 
@@ -48,41 +42,43 @@
 export default {
   name: 'AddCustomer',
 
-  data() {
-    return {
-      isDialogShown: false,
-      snackbar: false,
-      snackbarColor: '',
-      snackbarMessage: '',
-      formData: {
-        name: '',
-        phone: ''
-      }
+  data: () => ({
+    isDialogShown: false,
+    isLoading: false,
+    formData: {
+      name: '',
+      phone: ''
     }
-  },
+  }),
 
   methods: {
     async handleAddCustomerClick() {
+      this.isLoading = true
       try {
         const customer = await this.$axios.$post(
           '/api/v1/customer',
           this.formData
         )
 
-        this.snackbarColor = 'success'
-        this.snackbarMessage = 'Клиент успешно добавлен'
-        this.snackbar = true
-
         this.$emit('after-add-customer', customer)
 
         this.isDialogShown = false
 
+        this.$notify({
+          group: 'admin',
+          type: 'success',
+          text: 'Клиент успешно добавлен'
+        })
+
         this.clearFormData()
       } catch (e) {
-        this.snackbarColor = 'error'
-        this.snackbarMessage = 'Ошибка при добавлении клиента'
-        this.snackbar = true
+        this.$notify({
+          group: 'admin',
+          type: 'error',
+          text: 'Ошибка при добавлении клиента'
+        })
       }
+      this.isLoading = false
     },
 
     clearFormData() {

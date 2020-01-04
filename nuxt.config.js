@@ -47,11 +47,19 @@ module.exports = {
    */
   plugins: [
     '@/plugins/globals',
+    '~/plugins/tiptap-vuetify.js',
+    {
+      src: '~/plugins/vuetify-confirm.js',
+      ssr: false
+    },
     {
       src: '~/plugins/light-gallery.client',
       ssr: false
     },
-    '~/plugins/tiptap-vuetify.js'
+    {
+      src: '~/plugins/vue-notification',
+      ssr: false
+    }
   ],
   /*
    ** Nuxt.js dev-modules
@@ -99,7 +107,7 @@ module.exports = {
    ** Build configuration
    */
   build: {
-    transpile: ['vuetify/lib', 'tiptap-vuetify'],
+    transpile: ['vuetify/lib', 'tiptap-vuetify', 'vue-notifications'],
 
     extend(config, ctx) {}
   }
