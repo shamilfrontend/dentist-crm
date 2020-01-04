@@ -25,7 +25,11 @@
         </v-container>
         <v-card-actions class="button-group">
           <v-btn @click="isDialogShown = false" color="error">Закрыть</v-btn>
-          <v-btn @click="handleAddCustomerClick" color="primary">
+          <v-btn
+            @click="handleAddCustomerClick"
+            :loading="isLoading"
+            color="primary"
+          >
             Добавить
           </v-btn>
         </v-card-actions>
@@ -41,6 +45,7 @@ export default {
   data() {
     return {
       isDialogShown: false,
+      isLoading: false,
       formData: {
         name: '',
         phone: ''
@@ -50,6 +55,7 @@ export default {
 
   methods: {
     async handleAddCustomerClick() {
+      this.isLoading = true
       try {
         const customer = await this.$axios.$post(
           '/api/v1/customer',
@@ -74,6 +80,7 @@ export default {
           text: 'Ошибка при добавлении клиента'
         })
       }
+      this.isLoading = false
     },
 
     clearFormData() {

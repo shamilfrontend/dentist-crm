@@ -49,6 +49,10 @@ module.exports = {
     '@/plugins/globals',
     '~/plugins/tiptap-vuetify.js',
     {
+      src: '~/plugins/vuetify-confirm.js',
+      ssr: false
+    },
+    {
       src: '~/plugins/light-gallery.client',
       ssr: false
     },

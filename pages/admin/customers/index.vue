@@ -73,7 +73,19 @@ export default {
     handleOpenClick(id) {
       this.$router.push(`/admin/customers/${id}`)
     },
+
     async handleDeleteClick(id) {
+      const confirm = await this.$confirm(
+        'Вы действительно хотите удалить клиента?'
+      )
+      if (!confirm) {
+        this.$notify({
+          group: 'admin',
+          type: 'warn',
+          text: 'Удаление клиента отменено'
+        })
+        return
+      }
       try {
         const { message } = await this.$axios.$delete(`/api/v1/customer/${id}`)
         this.customers = this.customers.filter(
@@ -93,6 +105,7 @@ export default {
         })
       }
     },
+
     handleAfterAddCustomer(newCustomer) {
       this.customers.push(newCustomer)
     }
