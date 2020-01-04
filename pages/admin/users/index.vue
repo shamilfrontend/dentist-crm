@@ -4,7 +4,7 @@
 
     <add-user @after-add-user="handleAfterAddUser" />
 
-    <v-simple-table class="mb-5">
+    <v-simple-table v-if="isUsersExist" class="mb-5">
       <template v-slot:default>
         <thead>
           <tr>
@@ -25,7 +25,11 @@
             <td>{{ displayRole(item.role) }}</td>
             <td width="200px">
               <div class="button-group">
-                <v-btn @click="handleDeleteUserClick(item._id)" color="error">
+                <v-btn
+                  @click="handleDeleteUserClick(item._id)"
+                  :loading="isLoading"
+                  color="error"
+                >
                   Удалить
                 </v-btn>
               </div>
@@ -34,6 +38,7 @@
         </tbody>
       </template>
     </v-simple-table>
+    <p v-else>Список сотрудников пуст</p>
   </div>
 </template>
 
@@ -49,9 +54,14 @@ export default {
     AddUser
   },
 
-  data() {
-    return {
-      users: []
+  data: () => ({
+    isLoading: false,
+    users: []
+  }),
+
+  computed: {
+    isUsersExist() {
+      return Boolean(this.users.length)
     }
   },
 
@@ -64,9 +74,25 @@ export default {
 
   methods: {
     async handleDeleteUserClick(id) {
+      const confirm = await this.$confirm(
+        'Вы действительно хотите удалить сотрудника?'
+      )
+      if (!confirm) {
+        this.$notify({
+          group: 'admin',
+          type: 'warn',
+          text: 'Удаление сотрудника отменено'
+        })
+        return
+      }
+
+      this.isLoading = true
+
       try {
         const { message } = await this.$axios.$delete(`/api/v1/user/${id}`)
+
         this.users = this.users.filter((user) => user._id !== id)
+
         this.$notify({
           group: 'admin',
           type: 'success',
@@ -79,6 +105,8 @@ export default {
           text: e.message
         })
       }
+
+      this.isLoading = false
     },
 
     displayRole(role) {

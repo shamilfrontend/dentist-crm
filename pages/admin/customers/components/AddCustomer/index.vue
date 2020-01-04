@@ -42,16 +42,14 @@
 export default {
   name: 'AddCustomer',
 
-  data() {
-    return {
-      isDialogShown: false,
-      isLoading: false,
-      formData: {
-        name: '',
-        phone: ''
-      }
+  data: () => ({
+    isDialogShown: false,
+    isLoading: false,
+    formData: {
+      name: '',
+      phone: ''
     }
-  },
+  }),
 
   methods: {
     async handleAddCustomerClick() {

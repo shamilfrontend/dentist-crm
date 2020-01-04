@@ -48,7 +48,11 @@
         </v-container>
         <v-card-actions class="button-group">
           <v-btn @click="isDialogShown = false" color="error">Закрыть</v-btn>
-          <v-btn @click="handleAddUserClick" color="primary">
+          <v-btn
+            @click="handleAddUserClick"
+            :loading="isLoading"
+            color="primary"
+          >
             Добавить
           </v-btn>
         </v-card-actions>
@@ -59,34 +63,35 @@
 
 <script>
 export default {
-  name: 'AddStaff',
+  name: 'AddUser',
 
-  data() {
-    return {
-      isDialogShown: false,
-      rolesList: [
-        {
-          text: 'Администратор',
-          value: 'admin'
-        },
-        {
-          text: 'Менеджер',
-          value: 'manager'
-        }
-      ],
-      formData: {
-        email: '',
-        password: '',
-        name: '',
-        phone: '',
-        role: ''
+  data: () => ({
+    isLoading: false,
+    isDialogShown: false,
+    rolesList: [
+      {
+        text: 'Администратор',
+        value: 'admin'
+      },
+      {
+        text: 'Менеджер',
+        value: 'manager'
       }
+    ],
+    formData: {
+      email: '',
+      password: '',
+      name: '',
+      phone: '',
+      role: ''
     }
-  },
+  }),
 
   methods: {
     async handleAddUserClick() {
       try {
+        this.isLoading = true
+
         const user = await this.$axios.$post(
           '/api/v1/user/create',
           this.formData
@@ -110,6 +115,8 @@ export default {
           text: 'Ошибка при добавлении сотрудника'
         })
       }
+
+      this.isLoading = false
     },
 
     clearFormData() {

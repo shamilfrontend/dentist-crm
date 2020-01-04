@@ -4,7 +4,7 @@
 
     <add-customer @after-add-customer="handleAfterAddCustomer" />
 
-    <v-simple-table class="mb-5">
+    <v-simple-table v-if="isCustomersExist" class="mb-5">
       <template v-slot:default>
         <thead>
           <tr>
@@ -16,14 +16,14 @@
         </thead>
         <tbody>
           <tr v-for="(item, index) in customers" :key="index">
-            <td width="100px">{{ index + 1 }}</td>
+            <td :width="'70px'">{{ index + 1 }}</td>
             <td>
               <nuxt-link :to="`/admin/customers/${item._id}`">
                 {{ item.name }}
               </nuxt-link>
             </td>
             <td>{{ item.phone }}</td>
-            <td width="200px">
+            <td :width="'200px'">
               <div class="button-group">
                 <v-btn
                   @click="handleOpenClick(item._id)"
@@ -32,7 +32,11 @@
                 >
                   Открыть
                 </v-btn>
-                <v-btn @click="handleDeleteClick(item._id)" color="error">
+                <v-btn
+                  @click="handleDeleteClick(item._id)"
+                  :loading="isLoading"
+                  color="error"
+                >
                   Удалить
                 </v-btn>
               </div>
@@ -41,6 +45,7 @@
         </tbody>
       </template>
     </v-simple-table>
+    <p v-else>Список клиентов пуст</p>
   </div>
 </template>
 
@@ -48,7 +53,7 @@
 import AddCustomer from './components/AddCustomer'
 
 export default {
-  name: 'Customers',
+  name: 'CustomersPage',
 
   layout: 'admin',
 
@@ -56,9 +61,14 @@ export default {
     AddCustomer
   },
 
-  data() {
-    return {
-      customers: []
+  data: () => ({
+    isLoading: false,
+    customers: []
+  }),
+
+  computed: {
+    isCustomersExist() {
+      return Boolean(this.customers.length)
     }
   },
 
@@ -87,6 +97,8 @@ export default {
         return
       }
       try {
+        this.isLoading = true
+
         const { message } = await this.$axios.$delete(`/api/v1/customer/${id}`)
         this.customers = this.customers.filter(
           (customer) => customer._id !== id
@@ -104,6 +116,8 @@ export default {
           text: 'Ошибка при удалении клиента'
         })
       }
+
+      this.isLoading = false
     },
 
     handleAfterAddCustomer(newCustomer) {
