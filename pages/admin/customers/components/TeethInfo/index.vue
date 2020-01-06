@@ -1,8 +1,8 @@
 <template>
-  <div class="teeth">
-    <div class="teeth__item">
-      <div v-for="tooth in teethList" :key="tooth.id">
-        <span class="teeth__number">{{ tooth.id }}</span>
+  <div class="teeth-info">
+    <div class="teeth-grid">
+      <div v-for="tooth in teethList" :key="tooth.id" class="teeth-grid__item">
+        <span class="teeth-grid__number">{{ tooth.id }}</span>
         <v-btn
           @click="handleToothClick(tooth)"
           :color="displayToothColor(tooth)"
@@ -62,21 +62,9 @@ export default {
   name: 'TeethInfo',
 
   props: {
-    teethList: {
-      type: Array,
-      default: () => []
-    },
-    customerId: {
-      type: String,
-      default: ''
-    },
-    customerName: {
-      type: String,
-      default: ''
-    },
-    customerPhone: {
-      type: String,
-      default: ''
+    customer: {
+      type: Object,
+      default: () => ({})
     }
   },
 
@@ -85,6 +73,12 @@ export default {
     isLoadingApply: false,
     selectedTeeth: {}
   }),
+
+  computed: {
+    teethList() {
+      return JSON.parse(this.customer.teeth)
+    }
+  },
 
   methods: {
     handleToothClick(item) {
@@ -108,11 +102,12 @@ export default {
       })
 
       try {
-        await this.$axios.$put(`/api/v1/customer/${this.customerId}`, {
-          imageUrl: '/user-avatar.png',
-          name: this.customerName,
-          phone: this.customerPhone,
-          teeth: JSON.stringify(this.teethList)
+        await this.$axios.$put(`/api/v1/customer/${this.customer._id}`, {
+          avatar: this.customer.avatar || 'user-avatar.png',
+          name: this.customer.name,
+          phone: this.customer.phone,
+          teeth: JSON.stringify(this.teethList),
+          xRayImages: this.customer.xRayImages
         })
 
         this.$notify({
@@ -135,28 +130,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.teeth {
-  margin-bottom: 10px;
+.teeth-info {
+  margin-top: 5px;
+}
 
-  &__item {
-    display: grid;
-    grid-template-columns: repeat(16, 1fr);
-    grid-row-gap: 10px;
-    margin-top: 5px;
-    text-align: center;
-  }
+.teeth-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-row-gap: 10px;
+  margin-bottom: 10px;
+  text-align: center;
 
   &__number {
     display: block;
     text-align: center;
-  }
-
-  &__button {
-    &_active {
-      .mdi-tooth::before {
-        color: #1976d2;
-      }
-    }
   }
 
   &:last-of-type {

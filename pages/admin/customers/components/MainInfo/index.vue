@@ -2,12 +2,14 @@
   <v-simple-table>
     <template v-slot:default>
       <tr>
+        <th class="text-left">ID Клиента</th>
         <th class="text-left">Имя</th>
         <th class="text-left">Телефон</th>
       </tr>
       <tr>
-        <td>{{ name }}</td>
-        <td>{{ phone }}</td>
+        <td :width="'33%'">{{ customer._id }}</td>
+        <td :width="'33%'">{{ customer.name }}</td>
+        <td :width="'33%'">{{ customer.phone }}</td>
       </tr>
     </template>
   </v-simple-table>
@@ -18,13 +20,9 @@ export default {
   name: 'MainInfo',
 
   props: {
-    name: {
-      type: String,
-      default: ''
-    },
-    phone: {
-      type: String,
-      default: ''
+    customer: {
+      type: Object,
+      default: () => ({})
     }
   }
 }

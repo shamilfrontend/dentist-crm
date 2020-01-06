@@ -21,6 +21,10 @@ const userSchema = new Schema({
   role: {
     type: String,
     default: 'manager'
+  },
+  accessMap: {
+    type: String,
+    default: ''
   }
 })
 

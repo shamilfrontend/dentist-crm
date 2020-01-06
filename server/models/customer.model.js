@@ -14,7 +14,7 @@ const customerSchema = new Schema({
   },
   avatar: {
     type: String,
-    default: '/user-avatar.png'
+    default: 'user-avatar.png'
   },
   teeth: {
     type: String,
@@ -30,6 +30,12 @@ const customerSchema = new Schema({
     {
       type: Schema.Types.ObjectId,
       ref: 'visits'
+    }
+  ],
+  xRayImages: [
+    {
+      type: Schema.Types.ObjectId,
+      ref: 'xRayImages'
     }
   ]
 })

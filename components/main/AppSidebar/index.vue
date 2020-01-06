@@ -1,24 +1,16 @@
 <template>
   <aside class="sidebar">
-    <nuxt-link to="/">
-      <img src="../../../assets/images/logo.svg" alt="logo" />
+    <nuxt-link to="/" class="logo">
+      <img src="~/assets/images/logo2.png" class="logo__img" alt="logo" />
+      <span class="logo__name">dentist-stalsk</span>
     </nuxt-link>
 
     <ul class="sidebar-menu">
       <li class="sidebar-item">
-        <nuxt-link to="/services" class="sidebar-link">Услуги</nuxt-link>
-      </li>
-      <li class="sidebar-item">
         <nuxt-link to="/about" class="sidebar-link">О клинике</nuxt-link>
       </li>
       <li class="sidebar-item">
-        <nuxt-link to="/technology" class="sidebar-link">Технологии</nuxt-link>
-      </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/doctors" class="sidebar-link">Врачи</nuxt-link>
-      </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/ourwork" class="sidebar-link">Наши работы</nuxt-link>
+        <nuxt-link to="/services" class="sidebar-link">Услуги</nuxt-link>
       </li>
       <li class="sidebar-item">
         <nuxt-link to="/patient" class="sidebar-link">Пациентам</nuxt-link>
@@ -26,25 +18,17 @@
       <li class="sidebar-item">
         <nuxt-link to="/contacts" class="sidebar-link">Контакты</nuxt-link>
       </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/payment" class="sidebar-link">Оплата услуг</nuxt-link>
-      </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/blog" class="sidebar-link">Блог</nuxt-link>
-      </li>
     </ul>
 
     <div class="record">
-      <a @click.prevent="dialog = true" href="#" class="record-link">
-        Записаться <br />на приём
-      </a>
+      <v-btn @click.prevent="dialog = true">
+        Записаться на приём
+      </v-btn>
     </div>
 
     <div class="phone">
       <a href="tel:+79880009988" class="sidebar-info-tel">+7 (988) 000-99-88</a>
     </div>
-
-    <div class="social"></div>
 
     <div class="copyright">
       <p>
@@ -94,13 +78,31 @@ $text-color: #fff;
 
 .sidebar {
   width: 300px;
-  padding: 30px 55px;
+  padding: 30px 25px;
   height: 100vh;
   position: fixed;
   background-color: #0057b1;
   top: 0;
   left: 0;
   z-index: 1;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+
+  &__img {
+    width: 50px;
+  }
+
+  &__name {
+    margin-left: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+  }
 }
 
 .sidebar-menu {
@@ -122,12 +124,6 @@ $text-color: #fff;
 
 .record {
   margin-bottom: 80px;
-
-  .record-link {
-    font-size: 21px;
-    font-weight: bold;
-    color: $text-color;
-  }
 }
 
 .phone {
@@ -150,5 +146,6 @@ $text-color: #fff;
 .copyright {
   margin-bottom: 30px;
   font-size: 12px;
+  color: #ffffff;
 }
 </style>

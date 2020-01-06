@@ -1,7 +1,7 @@
 <template>
   <div class="visits-wrapper">
     <v-row>
-      <v-col cols="4">
+      <v-col cols="8">
         <v-dialog
           ref="dialog"
           v-model="isDialogDate"
@@ -10,7 +10,14 @@
           width="290px"
         >
           <template v-slot:activator="{ on }">
-            <v-text-field v-model="date" v-on="on" label="Выберите дату" />
+            <v-text-field
+              v-model="date"
+              v-on="on"
+              :autocomplete="false"
+              label="Выберите дату"
+              outlined
+              dense
+            />
           </template>
           <v-date-picker v-model="date" scrollable>
             <v-spacer />
@@ -24,7 +31,13 @@
         </v-dialog>
       </v-col>
       <v-col cols="4">
-        <v-btn @click="handleVisitHistoryAdd" :disabled="!date" color="primary">
+        <v-btn
+          @click="handleVisitHistoryAdd"
+          :disabled="!date"
+          :loading="isLoading"
+          color="primary"
+          block
+        >
           Добавить
         </v-btn>
       </v-col>
@@ -32,7 +45,7 @@
     <v-row>
       <v-col>
         <ul class="visits">
-          <li v-for="(item, index) in visits" :key="index">
+          <li v-for="(item, index) in customer.visits" :key="index">
             Был(а) <strong>{{ item.date | date('date') }}</strong>
           </li>
         </ul>
@@ -46,27 +59,25 @@ export default {
   name: 'VisitHistory',
 
   props: {
-    customerId: {
-      type: String,
-      default: ''
-    },
-    visits: {
-      type: Array,
-      default: () => []
+    customer: {
+      type: Object,
+      default: () => ({})
     }
   },
 
   data: () => ({
     date: '',
+    isLoading: false,
     isDialogDate: false
   }),
 
   methods: {
     async handleVisitHistoryAdd() {
+      this.isLoading = true
       try {
         const visit = await this.$axios.$post('/api/v1/visits', {
           date: this.date,
-          customerId: this.customerId
+          customerId: this.customer._id
         })
 
         this.$notify({
@@ -83,6 +94,9 @@ export default {
           text: 'Ошибка при добавлении посещения'
         })
       }
+
+      this.date = ''
+      this.isLoading = false
     }
   }
 }
@@ -96,9 +110,11 @@ export default {
   }
 }
 
-.visits {
-  margin-top: 15px;
+.v-text-field__details {
+  display: none;
+}
 
+.visits {
   li {
     margin-bottom: 10px;
 

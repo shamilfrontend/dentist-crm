@@ -18,17 +18,28 @@
         </thead>
         <tbody>
           <tr v-for="(item, index) in users" :key="index">
-            <td width="100px">{{ index + 1 }}</td>
+            <td :width="'100px'">{{ index + 1 }}</td>
             <td>{{ item.name }}</td>
             <td>{{ item.email }}</td>
             <td>{{ item.phone }}</td>
             <td>{{ displayRole(item.role) }}</td>
-            <td width="200px">
+            <td :width="'200px'">
               <div class="button-group">
+                <v-btn
+                  v-if="item.role !== 'admin'"
+                  @click="handleAccessClick(item._id)"
+                  :loading="isLoading"
+                  color="primary"
+                  class="mb-3"
+                  block
+                >
+                  Права доступа
+                </v-btn>
                 <v-btn
                   @click="handleDeleteUserClick(item._id)"
                   :loading="isLoading"
                   color="error"
+                  block
                 >
                   Удалить
                 </v-btn>
@@ -73,6 +84,11 @@ export default {
   },
 
   methods: {
+    handleAccessClick(id) {
+      // eslint-disable-next-line no-console
+      console.log('id', id)
+    },
+
     async handleDeleteUserClick(id) {
       const confirm = await this.$confirm(
         'Вы действительно хотите удалить сотрудника?'
@@ -128,6 +144,6 @@ export default {
 
 <style lang="scss" scoped>
 .button-group {
-  padding: 10px 0;
+  padding: 15px 0;
 }
 </style>
