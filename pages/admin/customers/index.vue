@@ -29,6 +29,7 @@
                   @click="handleOpenClick(item._id)"
                   color="primary"
                   class="mb-2"
+                  block
                 >
                   Открыть
                 </v-btn>
@@ -36,6 +37,7 @@
                   @click="handleDeleteClick(item._id)"
                   :loading="isLoading"
                   color="error"
+                  block
                 >
                   Удалить
                 </v-btn>

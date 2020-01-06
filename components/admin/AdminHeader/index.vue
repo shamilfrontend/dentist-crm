@@ -2,13 +2,14 @@
   <v-app-bar
     :clipped-left="$vuetify.breakpoint.lgAndUp"
     app
-    color="blue darken-3"
+    color="blue darken-3 admin-header"
     dark
   >
     <v-app-bar-nav-icon @click.stop="handleToggleSidebarClick" />
 
-    <v-toolbar-title style="width: 300px" class="ml-0 pl-4">
-      <span class="hidden-sm-and-down">Dentist Stalsk CRM</span>
+    <v-toolbar-title class="ml-0 pl-4 admin-logo">
+      <img src="~/assets/images/logo2.png" class="admin-logo__img" alt="logo" />
+      <span class="admin-logo__name">Dentist Stalsk CRM</span>
     </v-toolbar-title>
 
     <v-text-field
@@ -22,6 +23,8 @@
     />
 
     <v-spacer />
+
+    <a href="/" class="mr-5" target="_blank">Открыть сайт</a>
 
     <v-btn @click="handleLogoutClick" icon>
       <v-icon>mdi-logout</v-icon>
@@ -44,3 +47,31 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.admin-header {
+  color: #ffffff;
+
+  a {
+    color: inherit;
+  }
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+
+  &__img {
+    width: 30px;
+  }
+
+  &__name {
+    margin-left: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+  }
+}
+</style>

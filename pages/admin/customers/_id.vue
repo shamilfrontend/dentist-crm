@@ -1,13 +1,15 @@
 <template>
   <v-container class="customer-detail" fluid>
     <v-row>
+      <v-col>
+        <nuxt-link to="/admin/customers">Клиенты</nuxt-link>
+        <span>/ {{ customer.name }}</span>
+      </v-col>
+    </v-row>
+
+    <v-row>
       <v-col cols="12" sm="3">
-        <img
-          :draggable="false"
-          src="/user-avatar.png"
-          class="customer-detail__profile"
-          alt="profile"
-        />
+        <customer-profile :customer="customer" />
       </v-col>
 
       <v-col cols="12" sm="9">
@@ -15,7 +17,8 @@
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">Основная информация</h3>
-              <main-info :name="customer.name" :phone="customer.phone" />
+
+              <main-info :customer="customer" />
             </div>
           </v-col>
 
@@ -23,32 +26,30 @@
             <div class="customer-block">
               <h3 class="customer-block__title">Информация по зубам</h3>
 
-              <teeth-info
-                :teeth-list="teethList"
-                :customer-id="customer._id"
-                :customer-name="customer.name"
-                :customer-phone="customer.phone"
-              />
+              <teeth-info :customer="customer" />
             </div>
           </v-col>
 
-          <v-col cols="12">
+          <!--v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">История посещений</h3>
 
               <visit-history
-                :customer-id="customer._id"
-                :visits="customer.visits"
+                :customer="customer"
                 @after-add-visit="handleVisitAdd"
               />
             </div>
-          </v-col>
+          </v-col-->
 
           <v-col cols="12">
             <div class="customer-block">
               <h3 class="customer-block__title">Снимки рентгена</h3>
 
-              <x-ray-pictures :photos="customer.xRayImages" class="mt-5" />
+              <x-ray-images
+                :customer="customer"
+                @after-add-images="handleImagesAdd"
+                class="mt-5"
+              />
             </div>
           </v-col>
         </v-row>
@@ -58,28 +59,28 @@
 </template>
 
 <script>
+import CustomerProfile from './components/CustomerProfile'
 import MainInfo from './components/MainInfo'
 import TeethInfo from './components/TeethInfo'
-import VisitHistory from './components/VisitHistory'
-import XRayPictures from './components/XRayPictures'
+// import VisitHistory from './components/VisitHistory'
+import XRayImages from './components/XRayImages'
 
 export default {
   name: 'Customer',
 
   components: {
+    CustomerProfile,
     MainInfo,
     TeethInfo,
-    VisitHistory,
-    XRayPictures
+    // VisitHistory,
+    XRayImages
   },
 
   layout: 'admin',
 
-  computed: {
-    teethList() {
-      return JSON.parse(this.customer.teeth)
-    }
-  },
+  data: () => ({
+    avatar: ''
+  }),
 
   async asyncData({ $axios, params }) {
     const customer = await $axios.$get(`/api/v1/customer/${params.id}`)
@@ -91,6 +92,10 @@ export default {
   methods: {
     handleVisitAdd(visit) {
       this.customer.visits.push(visit)
+    },
+
+    handleImagesAdd(item) {
+      this.customer.xRayImages.push(item)
     }
   }
 }
@@ -103,7 +108,6 @@ export default {
     width: 100%;
     height: auto;
     margin: 0 auto;
-    border-radius: 50%;
   }
 }
 

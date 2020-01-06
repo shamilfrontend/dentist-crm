@@ -25,9 +25,8 @@ const getAll = async (req, res) => {
 
 const getById = async (req, res) => {
   try {
-    // eslint-disable-next-line handle-callback-err
     await Customer.findById(req.params.id)
-      .populate('visits')
+      .populate('xRayImages')
       // eslint-disable-next-line handle-callback-err
       .exec((error, customer) => {
         res.status(200).json(customer)
@@ -39,7 +38,7 @@ const getById = async (req, res) => {
 
 const update = async (req, res) => {
   const $set = {
-    imageUrl: req.body.imageUrl,
+    avatar: req.body.avatar,
     name: req.body.name,
     phone: req.body.phone,
     teeth: req.body.teeth
@@ -47,9 +46,15 @@ const update = async (req, res) => {
 
   try {
     const customer = await Customer.findOneAndUpdate(
-      { _id: req.params.id },
-      { $set },
-      { new: true }
+      {
+        _id: req.params.id
+      },
+      {
+        $set
+      },
+      {
+        new: true
+      }
     )
     res.status(200).json(customer)
   } catch (e) {
