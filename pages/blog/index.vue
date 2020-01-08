@@ -2,15 +2,19 @@
   <div class="blog-page">
     <h1>Блог</h1>
 
-    <ul class="blog-list">
-      <li v-for="post in posts" :key="post._id" class="blog-item">
-        <img :src="post.imageUrl" alt="img" class="blog-item__image" />
-        <h2 class="blog-item__title">{{ post.title }}</h2>
-        <button @click="handleOpenPostClick(post._id)" class="blog-item__btn">
-          Читать
-        </button>
-      </li>
-    </ul>
+    <div class="blog-page__content">
+      <ul class="blog-list">
+        <li v-for="post in posts" :key="post._id" class="blog-item">
+          <img :src="post.imageUrl" alt="img" class="blog-item__image" />
+          <h2 class="blog-item__title">{{ post.title }}</h2>
+          <button @click="handleOpenPostClick(post._id)" class="blog-item__btn">
+            Читать
+          </button>
+        </li>
+      </ul>
+
+      <div class="blog-page__sidebar">Sidebar</div>
+    </div>
   </div>
 </template>
 
@@ -38,15 +42,25 @@ export default {
 
 $margin-bottom: 12px;
 
+.blog-page {
+  &__content {
+    display: flex;
+    align-items: stretch;
+  }
+
+  &__sidebar {
+    flex-basis: 300px;
+    background-color: #eeeeee;
+  }
+}
+
 .blog-list {
   @include list-style-clear;
-
-  columns: 3;
-  column-gap: 20px;
+  flex-basis: calc(100% - 350px);
+  margin-right: 20px;
 }
 
 .blog-item {
-  break-inside: avoid;
   margin-bottom: 50px;
 
   &__image {

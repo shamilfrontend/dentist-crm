@@ -1,7 +1,7 @@
 <template>
-  <div class="contacts">
-    <div class="wrapper">
-      <h1 class="contacts-title">Контакты</h1>
+  <div class="contacts-page">
+    <div class="contacts-page__content">
+      <h1 class="contacts-page__title">Контакты</h1>
       <div class="flex-wrap">
         <div class="contacts-left">
           <p class="contacts-left-text">
@@ -61,60 +61,58 @@
           </p>
         </div>
       </div>
+      <iframe
+        class="map-iframe"
+        src="https://yandex.ru/map-widget/v1/?um=constructor%3A74fc9abb2054c5cc8c21157be9c5c9528967d5901ccba12d21fff620947920db&amp;source=constructor"
+        width="100%"
+        height="523"
+      />
     </div>
-    <iframe
-      src="https://yandex.ru/map-widget/v1/?um=constructor%3A686b9c4dac22827e561c001688405eee622d8e29208df18b63eab3e2225c911e&amp;source=constructor"
-      width="100%"
-      height="450"
-      frameborder="0"
-    ></iframe>
-
-    <app-footer />
   </div>
 </template>
 
 <script>
-import AppFooter from '@/components/main/AppFooter'
-
 export default {
-  name: 'Contacts',
-
-  components: {
-    AppFooter
-  }
+  name: 'ContactsPage'
 }
 </script>
 
 <style scoped lang="scss">
-.wrapper {
-  padding: 65px 65px 40px;
+.contacts-page {
+  &__content {
+    padding: 65px 65px 40px;
+  }
 
-  .contacts-title {
+  &__title {
     line-height: 1em;
     margin-top: 0;
     font-size: 50px;
     color: rgba(0, 0, 0, 0.8);
   }
+}
 
-  .flex-wrap {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 150px;
-    font-size: 15px;
+.flex-wrap {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 150px;
+  font-size: 15px;
 
-    .mid-contacts-text {
-      list-style: none;
+  .mid-contacts-text {
+    list-style: none;
+  }
+
+  .contacts-right {
+    &-title {
+      font-size: 20px;
+      font-weight: bold;
     }
-
-    .contacts-right {
-      &-title {
-        font-size: 20px;
-        font-weight: bold;
-      }
-      p {
-        margin-bottom: 0;
-      }
+    p {
+      margin-bottom: 0;
     }
   }
+}
+
+.map-iframe {
+  border: none;
 }
 </style>

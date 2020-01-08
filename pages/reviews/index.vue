@@ -1,12 +1,12 @@
 <template>
   <div>
-    <h1>Пациентам</h1>
+    <h1>Отзывы</h1>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'Patient'
+  name: 'ReviewsPage'
 }
 </script>
 

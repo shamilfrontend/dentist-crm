@@ -66,7 +66,7 @@ import TeethInfo from './components/TeethInfo'
 import XRayImages from './components/XRayImages'
 
 export default {
-  name: 'Customer',
+  name: 'AdminCustomerPage',
 
   components: {
     CustomerProfile,
@@ -102,15 +102,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.customer-detail {
-  &__profile {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
-  }
-}
-
 .customer-block {
   padding: 10px 15px;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);

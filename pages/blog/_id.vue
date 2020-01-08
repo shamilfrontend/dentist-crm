@@ -8,7 +8,7 @@
 
 <script>
 export default {
-  name: 'BlogPost',
+  name: 'BlogPostPage',
 
   async asyncData({ $axios, params }) {
     const post = await $axios.$get(`/api/v1/post/${params.id}`)

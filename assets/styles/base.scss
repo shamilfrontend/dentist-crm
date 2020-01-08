@@ -28,13 +28,10 @@ img {
 }
 
 .admin-page {
-  padding: 30px;
-
   &__title {
-    margin-top: 0;
-    margin-bottom: 30px;
+    margin: 0;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 26px;
     line-height: 30px;
   }
@@ -56,5 +53,20 @@ img {
   .notification-content {
     font-weight: 400;
     font-size: 14px;
+  }
+}
+
+.card {
+  .v-input--selection-controls {
+    margin: 0;
+    padding: 0;
+  }
+
+  .v-input--selection-controls:not(.v-input--hide-details) .v-input__slot {
+    margin-bottom: 0;
+  }
+
+  .v-messages {
+    display: none;
   }
 }

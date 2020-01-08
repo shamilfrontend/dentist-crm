@@ -4,6 +4,8 @@
     <v-content>
       <div class="page-content">
         <nuxt />
+
+        <app-footer />
       </div>
     </v-content>
   </v-app>
@@ -11,12 +13,14 @@
 
 <script>
 import AppSidebar from '@/components/main/AppSidebar'
+import AppFooter from '@/components/main/AppFooter'
 
 export default {
   name: 'DefaultLayout',
 
   components: {
-    AppSidebar
+    AppSidebar,
+    AppFooter
   }
 }
 </script>

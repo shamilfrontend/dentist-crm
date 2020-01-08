@@ -1,22 +1,15 @@
 <template>
   <aside class="sidebar">
     <nuxt-link to="/" class="logo">
-      <img src="~/assets/images/logo2.png" class="logo__img" alt="logo" />
+      <img src="~/assets/images/logo-tooth.svg" class="logo__img" alt="logo" />
       <span class="logo__name">dentist-stalsk</span>
     </nuxt-link>
 
     <ul class="sidebar-menu">
-      <li class="sidebar-item">
-        <nuxt-link to="/about" class="sidebar-link">О клинике</nuxt-link>
-      </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/services" class="sidebar-link">Услуги</nuxt-link>
-      </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/patient" class="sidebar-link">Пациентам</nuxt-link>
-      </li>
-      <li class="sidebar-item">
-        <nuxt-link to="/contacts" class="sidebar-link">Контакты</nuxt-link>
+      <li v-for="(item, index) in menuList" :key="index" class="sidebar-item">
+        <nuxt-link :to="item.link" class="sidebar-link">
+          {{ item.text }}
+        </nuxt-link>
       </li>
     </ul>
 
@@ -32,7 +25,7 @@
 
     <div class="copyright">
       <p>
-        1997—2019 &copy; АГАМИ <br />
+        2019—{{ new Date().getFullYear() }} &copy; Дантист Стальск <br />
         Стоматологическая клиника
       </p>
     </div>
@@ -68,7 +61,30 @@ export default {
   name: 'AppSidebar',
 
   data: () => ({
-    dialog: false
+    dialog: false,
+
+    menuList: [
+      {
+        text: 'О стоматологии',
+        link: '/about'
+      },
+      {
+        text: 'Услуги и цены',
+        link: '/services'
+      },
+      {
+        text: 'Отзывы',
+        link: '/reviews'
+      },
+      {
+        text: 'Блог',
+        link: '/blog'
+      },
+      {
+        text: 'Контакты',
+        link: '/contacts'
+      }
+    ]
   })
 }
 </script>
