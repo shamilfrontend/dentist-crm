@@ -1,10 +1,8 @@
 <template>
   <div class="about">
     <h1>О стоматологии</h1>
-    <div class="photo">
-      <img src="/admin.jpg" alt="admin" />
-    </div>
-    <div class="text">
+    <img src="/admin.jpg" class="photo" alt="admin" />
+    <div class="content-wrapper">
       <p>Здравствуйте!</p>
       <p>Меня зовут Евгений Попов.</p>
       <p>
@@ -169,19 +167,24 @@ export default {
 
 <style lang="scss" scoped>
 .about {
-  overflow: hidden;
-
-  .photo {
-    margin-bottom: 10px;
-    margin-right: 30px;
-    width: 350px;
-    height: 350px;
-    float: left;
+  &::after {
+    content: '';
+    display: block;
+    clear: both;
   }
+}
+
+.photo {
+  margin-bottom: 10px;
+  margin-right: 30px;
+  width: 350px;
+  float: left;
+}
+
+.content-wrapper {
   p {
     font-size: 16px;
     margin-bottom: 25px;
-    margin-left: 30px;
 
     a {
       text-decoration: underline;
