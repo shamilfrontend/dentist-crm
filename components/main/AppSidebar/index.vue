@@ -6,19 +6,31 @@
 
     <ul class="sidebar-menu">
       <li class="sidebar-item">
-        <nuxt-link to="/about" class="sidebar-link">О нас</nuxt-link>
+        <nuxt-link to="/services" class="sidebar-link">Услуги</nuxt-link>
       </li>
       <li class="sidebar-item">
-        <nuxt-link to="/services" class="sidebar-link">Услуги и цены</nuxt-link>
+        <nuxt-link to="/about" class="sidebar-link">О клинике</nuxt-link>
       </li>
       <li class="sidebar-item">
-        <nuxt-link to="/reviews" class="sidebar-link">Отзывы</nuxt-link>
+        <nuxt-link to="/technology" class="sidebar-link">Технологии</nuxt-link>
       </li>
       <li class="sidebar-item">
-        <nuxt-link to="/blog" class="sidebar-link">Блог</nuxt-link>
+        <nuxt-link to="/doctors" class="sidebar-link">Врачи</nuxt-link>
+      </li>
+      <li class="sidebar-item">
+        <nuxt-link to="/ourwork" class="sidebar-link">Наши работы</nuxt-link>
+      </li>
+      <li class="sidebar-item">
+        <nuxt-link to="/patient" class="sidebar-link">Пациентам</nuxt-link>
       </li>
       <li class="sidebar-item">
         <nuxt-link to="/contacts" class="sidebar-link">Контакты</nuxt-link>
+      </li>
+      <li class="sidebar-item">
+        <nuxt-link to="/payment" class="sidebar-link">Оплата услуг</nuxt-link>
+      </li>
+      <li class="sidebar-item">
+        <nuxt-link to="/blog" class="sidebar-link">Блог</nuxt-link>
       </li>
     </ul>
     <div class="record">

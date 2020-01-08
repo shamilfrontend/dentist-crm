@@ -39,21 +39,19 @@ export default {
 
   layout: 'empty',
 
-  data() {
-    return {
-      isLoading: false,
-      valid: true,
-      form: {
-        email: '',
-        password: ''
-      },
-      emailRules: [
-        (value) => !!value || 'Поле Email не должно быть пустым',
-        (value) => /.+@.+\..+/.test(value) || 'Введен неверный E-mail'
-      ],
-      passwordRules: [(value) => !!value || 'Поле Пароль не должно быть пустым']
-    }
-  },
+  data: () => ({
+    isLoading: false,
+    valid: true,
+    form: {
+      email: '',
+      password: ''
+    },
+    emailRules: [
+      (value) => !!value || 'Поле Email не должно быть пустым',
+      (value) => /.+@.+\..+/.test(value) || 'Введен неверный E-mail'
+    ],
+    passwordRules: [(value) => !!value || 'Поле Пароль не должно быть пустым']
+  }),
 
   methods: {
     handleLoginClick() {
@@ -72,8 +70,7 @@ export default {
 $padding-indent: 20px;
 
 .login-page {
-  background-color: var(--color-dark-gray);
-  color: #fff;
+  color: #000;
 
   &__title {
     margin: 0;

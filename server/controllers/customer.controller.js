@@ -1,13 +1,9 @@
 const Customer = require('../models/customer.model')
 
-const defaultImage =
-  'https://trello-avatars.s3.amazonaws.com/46257dfa574b7aa591d157defbc95bc8/original.png'
-
-module.exports.create = async (req, res) => {
+const create = async (req, res) => {
   const newCustomer = new Customer({
     name: req.body.name,
-    phone: req.body.phone,
-    imageUrl: req.body.imageUrl || defaultImage
+    phone: req.body.phone
   })
 
   try {
@@ -18,7 +14,7 @@ module.exports.create = async (req, res) => {
   }
 }
 
-module.exports.getAll = async (req, res) => {
+const getAll = async (req, res) => {
   try {
     const customers = await Customer.find()
     res.status(200).json(customers)
@@ -27,29 +23,38 @@ module.exports.getAll = async (req, res) => {
   }
 }
 
-module.exports.getById = async (req, res) => {
+const getById = async (req, res) => {
   try {
-    // eslint-disable-next-line handle-callback-err
-    await Customer.findById(req.params.id).exec((error, customer) => {
-      res.status(200).json(customer)
-    })
+    await Customer.findById(req.params.id)
+      .populate('xRayImages')
+      // eslint-disable-next-line handle-callback-err
+      .exec((error, customer) => {
+        res.status(200).json(customer)
+      })
   } catch (e) {
     res.status(500).json(e)
   }
 }
 
-module.exports.update = async (req, res) => {
+const update = async (req, res) => {
   const $set = {
+    avatar: req.body.avatar,
     name: req.body.name,
     phone: req.body.phone,
-    imageUrl: req.body.imageUrl
+    teeth: req.body.teeth
   }
 
   try {
     const customer = await Customer.findOneAndUpdate(
-      { _id: req.params.id },
-      { $set },
-      { new: true }
+      {
+        _id: req.params.id
+      },
+      {
+        $set
+      },
+      {
+        new: true
+      }
     )
     res.status(200).json(customer)
   } catch (e) {
@@ -57,7 +62,7 @@ module.exports.update = async (req, res) => {
   }
 }
 
-module.exports.remove = async (req, res) => {
+const remove = async (req, res) => {
   try {
     await Customer.deleteOne({
       _id: req.params.id
@@ -69,3 +74,5 @@ module.exports.remove = async (req, res) => {
     res.status(500).json(e)
   }
 }
+
+module.exports = { create, getAll, getById, update, remove }

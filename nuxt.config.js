@@ -2,9 +2,7 @@ const colors = require('vuetify/es5/util/colors').default
 
 module.exports = {
   mode: 'universal',
-  /*
-   ** Headers of the page
-   */
+
   head: {
     titleTemplate: '%s - ' + process.env.npm_package_name,
     title: process.env.npm_package_name || '',
@@ -30,47 +28,44 @@ module.exports = {
       }
     ]
   },
-  /*
-   ** Customize the progress-bar color
-   */
-  loading: { color: '#fff' },
-  /*
-   ** Global CSS
-   */
+
+  loading: {
+    color: '#fff'
+  },
+
   css: [
     '@/assets/styles/colors.scss',
     '@/assets/styles/normalize.css',
     '@/assets/styles/base.scss'
   ],
-  /*
-   ** Plugins to load before mounting the App
-   */
-  plugins: ['~/plugins/tiptap-vuetify.js'],
-  /*
-   ** Nuxt.js dev-modules
-   */
-  buildModules: [
-    // Doc: https://github.com/nuxt-community/eslint-module
-    '@nuxtjs/eslint-module',
-    '@nuxtjs/vuetify'
+
+  plugins: [
+    '@/plugins/globals',
+    '~/plugins/tiptap-vuetify.js',
+    {
+      src: '~/plugins/vuetify-confirm.js',
+      ssr: false
+    },
+    {
+      src: '~/plugins/light-gallery.client',
+      ssr: false
+    },
+    {
+      src: '~/plugins/vue-notification',
+      ssr: false
+    },
+    {
+      src: '~/plugins/bar-chart',
+      ssr: false
+    }
   ],
-  /*
-   ** Nuxt.js modules
-   */
-  modules: [
-    // Doc: https://axios.nuxtjs.org/usage
-    '@nuxtjs/axios',
-    '@nuxtjs/pwa'
-  ],
-  /*
-   ** Axios module configuration
-   ** See https://axios.nuxtjs.org/options
-   */
+
+  buildModules: ['@nuxtjs/eslint-module', '@nuxtjs/vuetify'],
+
+  modules: ['@nuxtjs/axios', '@nuxtjs/pwa'],
+
   axios: {},
-  /*
-   ** vuetify module configuration
-   ** https://github.com/nuxt-community/vuetify-module
-   */
+
   vuetify: {
     customVariables: ['~/assets/variables.scss'],
     theme: {
@@ -88,11 +83,9 @@ module.exports = {
       }
     }
   },
-  /*
-   ** Build configuration
-   */
+
   build: {
-    transpile: ['vuetify/lib', 'tiptap-vuetify'],
+    transpile: ['vuetify/lib', 'tiptap-vuetify', 'vue-notifications'],
 
     extend(config, ctx) {}
   }

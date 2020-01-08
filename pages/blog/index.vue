@@ -6,7 +6,7 @@
       <li v-for="post in posts" :key="post._id" class="blog-item">
         <img :src="post.imageUrl" alt="img" class="blog-item__image" />
         <h2 class="blog-item__title">{{ post.title }}</h2>
-        <button class="blog-item__btn" @click="handleOpenPostClick(post._id)">
+        <button @click="handleOpenPostClick(post._id)" class="blog-item__btn">
           Читать
         </button>
       </li>
