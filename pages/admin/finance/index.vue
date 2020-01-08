@@ -6,7 +6,7 @@
 
 <script>
 export default {
-  name: 'Finance',
+  name: 'AdminFinancePage',
 
   layout: 'admin'
 }

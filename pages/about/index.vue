@@ -1,14 +1,12 @@
 <template>
   <div>
-    <h1>О клинике</h1>
+    <h1>О стоматологии</h1>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'AboutClinic',
-
-  layout: 'default'
+  name: 'AboutPage'
 }
 </script>
 

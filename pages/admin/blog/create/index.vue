@@ -3,9 +3,7 @@
     <h1 class="admin-page__title">Создание статьи</h1>
 
     <v-text-field v-model.trim="form.title" placeholder="Заголовок статьи" />
-    <!-- Вот сюда встроим наш редактор кода  -->
     <tiptap-vuetify v-model="form.text" :extensions="extensions" />
-    <!-- Вот сюда встроим наш редактор кода end  -->
 
     <div class="post-buttons">
       <v-btn @click="handleCreatePostClick">
@@ -44,7 +42,7 @@ import {
 } from 'tiptap-vuetify'
 
 export default {
-  name: 'CreatePostPage',
+  name: 'AdminBlogCreatePage',
 
   layout: 'admin',
 

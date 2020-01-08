@@ -1,5 +1,4 @@
 import Vue from 'vue'
-
 import { Bar } from 'vue-chartjs'
 
 Vue.component('bar-chart', {
@@ -20,6 +19,21 @@ Vue.component('bar-chart', {
         responsive: true,
         maintainAspectRatio: false
       })
+    }
+  },
+
+  watch: {
+    chartData: {
+      deep: true,
+      handler() {
+        this.renderChart(this.chartData, this.options)
+      }
+    },
+    options: {
+      deep: true,
+      handler() {
+        this.renderChart(this.chartData, this.options)
+      }
     }
   },
 
