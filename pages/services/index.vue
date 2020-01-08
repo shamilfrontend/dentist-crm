@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>Услуги</h1>
+    <h1>Услуги и цены</h1>
   </div>
 </template>
 
