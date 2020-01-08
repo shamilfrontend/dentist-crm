@@ -5,8 +5,8 @@
         <img
           :draggable="false"
           :src="`/${customer.avatar}`"
-          class="customer-detail__profile"
-          alt="profile"
+          class="customer-profile__image"
+          alt="фотография клиента"
         />
       </v-col>
     </v-row>
@@ -32,3 +32,12 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.customer-profile {
+  &__image {
+    display: block;
+    border-radius: 50%;
+  }
+}
+</style>

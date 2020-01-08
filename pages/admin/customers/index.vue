@@ -1,53 +1,62 @@
 <template>
   <div class="admin-page">
-    <h1 class="admin-page__title">Клиенты</h1>
+    <v-container fluid>
+      <v-row>
+        <v-col>
+          <h1 class="admin-page__title">Клиенты</h1>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col>
+          <add-customer @after-add-customer="handleAfterAddCustomer" />
 
-    <add-customer @after-add-customer="handleAfterAddCustomer" />
-
-    <v-simple-table v-if="isCustomersExist" class="mb-5">
-      <template v-slot:default>
-        <thead>
-          <tr>
-            <th class="text-left">№</th>
-            <th class="text-left">Имя</th>
-            <th class="text-left">Телефон</th>
-            <th class="text-left">Действия</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, index) in customers" :key="index">
-            <td :width="'70px'">{{ index + 1 }}</td>
-            <td>
-              <nuxt-link :to="`/admin/customers/${item._id}`">
-                {{ item.name }}
-              </nuxt-link>
-            </td>
-            <td>{{ item.phone }}</td>
-            <td :width="'200px'">
-              <div class="button-group">
-                <v-btn
-                  @click="handleOpenClick(item._id)"
-                  color="primary"
-                  class="mb-2"
-                  block
-                >
-                  Открыть
-                </v-btn>
-                <v-btn
-                  @click="handleDeleteClick(item._id)"
-                  :loading="isLoading"
-                  color="error"
-                  block
-                >
-                  Удалить
-                </v-btn>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </template>
-    </v-simple-table>
-    <p v-else>Список клиентов пуст</p>
+          <v-simple-table v-if="isCustomersExist" class="mb-5">
+            <template v-slot:default>
+              <thead>
+                <tr>
+                  <th class="text-left">№</th>
+                  <th class="text-left">Имя</th>
+                  <th class="text-left">Телефон</th>
+                  <th class="text-left">Действия</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in customers" :key="index">
+                  <td :width="'70px'">{{ index + 1 }}</td>
+                  <td>
+                    <nuxt-link :to="`/admin/customers/${item._id}`">
+                      {{ item.name }}
+                    </nuxt-link>
+                  </td>
+                  <td>{{ item.phone }}</td>
+                  <td :width="'200px'">
+                    <div class="button-group">
+                      <v-btn
+                        @click="handleRecordClick(item._id)"
+                        color="success"
+                        class="mb-2"
+                        block
+                      >
+                        Записать на прием
+                      </v-btn>
+                      <v-btn
+                        @click="handleDeleteClick(item._id)"
+                        :loading="isLoading"
+                        color="error"
+                        block
+                      >
+                        Удалить
+                      </v-btn>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </template>
+          </v-simple-table>
+          <p v-else>Список клиентов пуст</p>
+        </v-col>
+      </v-row>
+    </v-container>
   </div>
 </template>
 
@@ -55,7 +64,7 @@
 import AddCustomer from './components/AddCustomer'
 
 export default {
-  name: 'CustomersPage',
+  name: 'AdminCustomersPage',
 
   layout: 'admin',
 
@@ -82,8 +91,8 @@ export default {
   },
 
   methods: {
-    handleOpenClick(id) {
-      this.$router.push(`/admin/customers/${id}`)
+    handleRecordClick(id) {
+      console.log('id', id)
     },
 
     async handleDeleteClick(id) {

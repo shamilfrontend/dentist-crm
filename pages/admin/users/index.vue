@@ -1,55 +1,64 @@
 <template>
   <div class="admin-page">
-    <h1 class="admin-page__title">Сотрудники</h1>
+    <v-container fluid>
+      <v-row>
+        <v-col>
+          <h1 class="admin-page__title">Сотрудники</h1>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col>
+          <add-user @after-add-user="handleAfterAddUser" />
 
-    <add-user @after-add-user="handleAfterAddUser" />
-
-    <v-simple-table v-if="isUsersExist" class="mb-5">
-      <template v-slot:default>
-        <thead>
-          <tr>
-            <th class="text-left">№</th>
-            <th class="text-left">Имя</th>
-            <th class="text-left">Email</th>
-            <th class="text-left">Телефон</th>
-            <th class="text-left">Роль</th>
-            <th class="text-left">Действия</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, index) in users" :key="index">
-            <td :width="'100px'">{{ index + 1 }}</td>
-            <td>{{ item.name }}</td>
-            <td>{{ item.email }}</td>
-            <td>{{ item.phone }}</td>
-            <td>{{ displayRole(item.role) }}</td>
-            <td :width="'200px'">
-              <div class="button-group">
-                <v-btn
-                  v-if="item.role !== 'admin'"
-                  @click="handleAccessClick(item._id)"
-                  :loading="isLoading"
-                  color="primary"
-                  class="mb-3"
-                  block
-                >
-                  Права доступа
-                </v-btn>
-                <v-btn
-                  @click="handleDeleteUserClick(item._id)"
-                  :loading="isLoading"
-                  color="error"
-                  block
-                >
-                  Удалить
-                </v-btn>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </template>
-    </v-simple-table>
-    <p v-else>Список сотрудников пуст</p>
+          <v-simple-table v-if="isUsersExist" class="mb-5">
+            <template v-slot:default>
+              <thead>
+                <tr>
+                  <th class="text-left">№</th>
+                  <th class="text-left">Имя</th>
+                  <th class="text-left">Email</th>
+                  <th class="text-left">Телефон</th>
+                  <th class="text-left">Роль</th>
+                  <th class="text-left">Действия</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in users" :key="index">
+                  <td :width="'100px'">{{ index + 1 }}</td>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.email }}</td>
+                  <td>{{ item.phone }}</td>
+                  <td>{{ displayRole(item.role) }}</td>
+                  <td :width="'200px'">
+                    <div class="button-group">
+                      <v-btn
+                        v-if="item.role !== 'admin'"
+                        @click="handleAccessClick(item._id)"
+                        :loading="isLoading"
+                        color="primary"
+                        class="mb-3"
+                        block
+                      >
+                        Права доступа
+                      </v-btn>
+                      <v-btn
+                        @click="handleDeleteUserClick(item._id)"
+                        :loading="isLoading"
+                        color="error"
+                        block
+                      >
+                        Удалить
+                      </v-btn>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </template>
+          </v-simple-table>
+          <p v-else>Список сотрудников пуст</p>
+        </v-col>
+      </v-row>
+    </v-container>
   </div>
 </template>
 

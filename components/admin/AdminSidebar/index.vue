@@ -15,13 +15,38 @@ export default {
 
   data: () => ({
     items: [
-      { icon: 'mdi-view-dashboard', text: 'Панель управления', link: '/admin' },
-      { icon: 'mdi-timer', text: 'Расписание', link: '/admin/schedule' },
-      { icon: 'mdi-contacts', text: 'Клиенты', link: '/admin/customers' },
-      { icon: 'mdi-account', text: 'Сотрудники', link: '/admin/users' }
+      {
+        icon: 'mdi-view-dashboard',
+        text: 'Панель управления',
+        link: '/admin'
+      },
+      {
+        icon: 'mdi-timer',
+        text: 'Расписание',
+        link: '/admin/schedule'
+      },
+      {
+        icon: 'mdi-contacts',
+        text: 'Клиенты',
+        link: '/admin/customers'
+      },
+      {
+        icon: 'mdi-account',
+        text: 'Сотрудники',
+        link: '/admin/users'
+      },
+      {
+        icon: 'mdi-google-analytics',
+        text: 'Статистика',
+        link: '/admin/stats'
+      },
+      {
+        icon: 'mdi-message',
+        text: 'Отзывы',
+        link: '/admin/reviews'
+      }
       // { icon: 'mdi-square-inc-cash', text: 'Финансы', link: '/admin/finance' },
       // { icon: 'mdi-blogger', text: 'Блог', link: '/admin/blog' },
-      // { icon: 'mdi-message', text: 'Отзывы', link: '/admin/reviews' },
       // { icon: 'mdi-settings', text: 'Настройки', link: '/admin/settings' }
     ]
   })
