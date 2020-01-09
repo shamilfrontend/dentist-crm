@@ -39,7 +39,7 @@
           <v-container>
             <v-row>
               <v-col cols="12">
-                <v-text-field label="Фамилье Имя Отчество" required />
+                <v-text-field label="Ваше имя" required />
               </v-col>
               <v-col cols="12">
                 <v-text-field label="Телефон" type="phone" required />
