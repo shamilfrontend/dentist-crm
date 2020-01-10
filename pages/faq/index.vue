@@ -7,28 +7,26 @@
       </v-btn>
     </div>
     <div class="faq-page__content">
-      <v-row justify="center">
-        <v-expansion-panels accordion>
-          <v-expansion-panel
-            v-for="item in faqList"
-            :key="item._id"
-            class="faq-item"
-          >
-            <v-expansion-panel-header class="faq-item__text">
-              {{ item.text }}
-            </v-expansion-panel-header>
-            <v-expansion-panel-content class="faq-item__answer">
-              {{ item.answer }}
-            </v-expansion-panel-content>
-            <v-expansion-panel-content class="faq-item__name">
-              {{ item.name }}
-            </v-expansion-panel-content>
-            <v-expansion-panel-content class="faq-item__email">
-              <a href="/">{{ item.userEmail }}</a>
-            </v-expansion-panel-content>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </v-row>
+      <v-expansion-panels accordion>
+        <v-expansion-panel
+          v-for="item in faqList"
+          :key="item._id"
+          class="faq-item"
+        >
+          <v-expansion-panel-header class="faq-item__text">
+            {{ item.text }}
+          </v-expansion-panel-header>
+          <v-expansion-panel-content class="faq-item__answer">
+            {{ item.answer }}
+          </v-expansion-panel-content>
+          <v-expansion-panel-content class="faq-item__name">
+            {{ item.name }}
+          </v-expansion-panel-content>
+          <v-expansion-panel-content class="faq-item__email">
+            <a href="/">{{ item.userEmail }}</a>
+          </v-expansion-panel-content>
+        </v-expansion-panel>
+      </v-expansion-panels>
     </div>
     <v-dialog v-model="dialog" persistent max-width="800px">
       <v-card>
