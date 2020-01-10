@@ -28,7 +28,11 @@
 
     <v-spacer />
 
-    <a href="/" class="mr-5" target="_blank">Открыть сайт</a>
+    <nuxt-link to="/" target="_blank" class="mr-5">
+      <v-btn light>
+        Открыть сайт
+      </v-btn>
+    </nuxt-link>
 
     <v-btn @click="handleLogoutClick" icon>
       <v-icon>mdi-logout</v-icon>
