@@ -36,14 +36,6 @@
         <v-card-text>
           <v-container>
             <v-row>
-              <v-col cols="12">
-                <v-textarea
-                  v-model="formData.text"
-                  rows="10"
-                  label="Ваш вопрос"
-                  required
-                />
-              </v-col>
               <v-col cols="6">
                 <v-text-field
                   v-model="formData.name"
@@ -55,6 +47,14 @@
                 <v-text-field
                   v-model="formData.userEmail"
                   label="@mail"
+                  required
+                />
+              </v-col>
+              <v-col cols="12">
+                <v-textarea
+                  v-model="formData.text"
+                  rows="10"
+                  label="Ваш вопрос"
                   required
                 />
               </v-col>
