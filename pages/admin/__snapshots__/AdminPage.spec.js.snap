@@ -2,6 +2,32 @@
 
 exports[`AdminPage should match snapshot 1`] = `
 <div class="admin-page">
-  <h1 class="admin-page__title">Панель управления</h1>
+  <v-container-stub tag="div" fluid="true">
+    <v-row-stub tag="div">
+      <v-col-stub tag="div">
+        <h1 class="admin-page__title">Панель управления</h1>
+      </v-col-stub>
+    </v-row-stub>
+    <v-row-stub tag="div">
+      <v-col-stub cols="6" tag="div">
+        <div class="card">
+          <h3 class="card__title">Текущее расписание</h3>
+          <p>Тут будет какое нибудь расписание</p>
+        </div>
+      </v-col-stub>
+      <v-col-stub cols="3" tag="div">
+        <div class="card">
+          <h3 class="card__title">Клиентов сегодня</h3>
+          <p class="green-text">100</p>
+        </div>
+      </v-col-stub>
+      <v-col-stub cols="3" tag="div">
+        <div class="card">
+          <h3 class="card__title">Доход за сегодня</h3>
+          <p class="green-text">59 000 р</p>
+        </div>
+      </v-col-stub>
+    </v-row-stub>
+  </v-container-stub>
 </div>
 `;

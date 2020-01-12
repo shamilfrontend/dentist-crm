@@ -7,6 +7,9 @@ exports[`DefaultLayout should match snapshot 1`] = `
     <div class="page-content">
       <nuxt-stub></nuxt-stub>
     </div>
+    <div class="footer-wrapper">
+      <app-footer-stub></app-footer-stub>
+    </div>
   </v-content-stub>
 </v-app-stub>
 `;

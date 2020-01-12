@@ -2,14 +2,18 @@
 
 exports[`AdminCustomers should match snapshot 1`] = `
 <div class="admin-page">
-  <h1 class="admin-page__title">Клиенты</h1>
-  <v-simple-table-stub class="mb-5"></v-simple-table-stub>
-  <div class="text-center">
-    <v-pagination-stub length="0" nexticon="$next" previcon="$prev" totalvisible="7" value="1"></v-pagination-stub>
-  </div>
-  <v-snackbar-stub top="true" right="true" timeout="3000">
-
-  </v-snackbar-stub>
-  <add-customer-stub></add-customer-stub>
+  <v-container-stub tag="div" fluid="true">
+    <v-row-stub tag="div">
+      <v-col-stub tag="div">
+        <h1 class="admin-page__title">Клиенты</h1>
+      </v-col-stub>
+    </v-row-stub>
+    <v-row-stub tag="div">
+      <v-col-stub tag="div">
+        <add-customer-stub></add-customer-stub>
+        <p>Список клиентов пуст</p>
+      </v-col-stub>
+    </v-row-stub>
+  </v-container-stub>
 </div>
 `;

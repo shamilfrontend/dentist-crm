@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AdminStats should match snapshot 1`] = `
+<div class="admin-page">
+  <v-container fluid="">
+    <v-row>
+      <v-col>
+        <h1 class="admin-page__title">Статистика</h1>
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col cols="12">
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Количество клиентов</h2>
+            <div class="card__select">
+              <v-select items="[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]" item-text="label" item-value="value" label="Выберите тип"></v-select>
+            </div>
+          </div>
+          <bar-chart chart-data="[object Object]" options="[object Object]"></bar-chart>
+        </div>
+      </v-col>
+    </v-row>
+  </v-container>
+</div>
+`;

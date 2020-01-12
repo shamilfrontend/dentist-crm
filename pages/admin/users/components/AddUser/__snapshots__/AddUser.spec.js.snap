@@ -1,0 +1,64 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AddUser should match snapshot 1`] = `
+<div>
+  <v-btn-stub color="primary" tag="button" activeclass="" type="button" class="mb-5">
+    Добавить сотрудника
+  </v-btn-stub>
+  <v-dialog-stub opendelay="0" closedelay="0" contentclass="" maxwidth="none" origin="center center" retainfocus="true" transition="dialog-transition" width="420px">
+    <v-card-stub loaderheight="4" tag="div">
+      <v-card-title-stub class="blue darken-3 title">
+        Добавить сотрудника
+      </v-card-title-stub>
+      <v-container-stub tag="div">
+        <v-row-stub tag="div" class="mx-2">
+          <v-col-stub cols="12" tag="div">
+            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" loaderheight="2" clearicon="$clear" placeholder="Email" type="email"></v-text-field-stub>
+          </v-col-stub>
+          <v-col-stub cols="12" tag="div">
+            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" loaderheight="2" clearicon="$clear" placeholder="Пароль" type="password"></v-text-field-stub>
+          </v-col-stub>
+          <v-col-stub cols="12" tag="div">
+            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" loaderheight="2" clearicon="$clear" placeholder="Имя" type="text"></v-text-field-stub>
+          </v-col-stub>
+          <v-col-stub cols="12" tag="div">
+            <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" loaderheight="2" clearicon="$clear" placeholder="Номер телефона" type="tel"></v-text-field-stub>
+          </v-col-stub>
+          <v-col-stub cols="12" tag="div">
+            <v-select-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" appendicon="$dropdown" backgroundcolor="" label="Выберите роль" loaderheight="2" clearicon="$clear" type="text" valuecomparator="function deepEqual(a, b) {
+  if (a === b) return true;
+
+  if (a instanceof Date &amp;&amp; b instanceof Date) {
+    // If the values are Date, they were convert to timestamp with getTime and compare it
+    if (a.getTime() !== b.getTime()) return false;
+  }
+
+  if (a !== Object(a) || b !== Object(b)) {
+    // If the values aren't objects, they were already checked for equality
+    return false;
+  }
+
+  var props = Object.keys(a);
+
+  if (props.length !== Object.keys(b).length) {
+    // Different number of props, don't bother to check
+    return false;
+  }
+
+  return props.every(function (p) {
+    return deepEqual(a[p], b[p]);
+  });
+}" nodatatext="$vuetify.noDataText" items="[object Object],[object Object]" itemcolor="primary" itemdisabled="disabled" itemtext="text" itemvalue="value" menuprops="[object Object]"></v-select-stub>
+          </v-col-stub>
+        </v-row-stub>
+      </v-container-stub>
+      <v-card-actions-stub class="button-group">
+        <v-btn-stub color="error" tag="button" activeclass="" type="button">Закрыть</v-btn-stub>
+        <v-btn-stub color="primary" tag="button" activeclass="" type="button">
+          Добавить
+        </v-btn-stub>
+      </v-card-actions-stub>
+    </v-card-stub>
+  </v-dialog-stub>
+</div>
+`;

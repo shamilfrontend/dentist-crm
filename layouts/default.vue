@@ -30,7 +30,7 @@ export default {
 $margin-left: 300px;
 
 .page-content {
-  min-height: calc(100% - 189px);
+  min-height: calc(100% - 50px);
   margin-left: $margin-left;
   padding: 10px 20px;
   background-color: #fff;

@@ -1,110 +1,14 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AdminLayout should match snapshot 1`] = `
-<v-app-stub id="inspire">
+<v-app-stub id="app">
   <v-navigation-drawer-stub app="true" height="100vh" minivariantwidth="80" mobilebreakpoint="1264" src="" tag="nav" width="256">
-    <v-list-stub tag="div" tile="true">
-      <v-list-item-stub activeclass="" exact="true" to="/admin" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-contacts</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Панель управления
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/schedule" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-history</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Расписание
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/customers" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-content-copy</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Клиенты
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/staff" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-help-circle</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Сотрудники
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/finance" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-attach_money</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Финансы
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/blog" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-message</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Блог
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/reviews" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-message</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Отзывы
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-      <v-list-item-stub activeclass="" exact="true" to="/admin/settings" tag="div">
-        <v-list-item-action-stub>
-          <v-icon-stub>mdi-money</v-icon-stub>
-          <v-icon-stub>mdi-settings</v-icon-stub>
-        </v-list-item-action-stub>
-        <v-list-item-content-stub>
-          <v-list-item-title-stub>
-            Настройки
-          </v-list-item-title-stub>
-        </v-list-item-content-stub>
-      </v-list-item-stub>
-    </v-list-stub>
+    <admin-sidebar-stub></admin-sidebar-stub>
   </v-navigation-drawer-stub>
-  <v-app-bar-stub color="blue darken-3" dark="true" tag="header" tile="true" extensionheight="48" src="" value="true" app="true">
-    <v-app-bar-nav-icon-stub></v-app-bar-nav-icon-stub>
-    <v-toolbar-title-stub class="ml-0 pl-4"><span class="hidden-sm-and-down">Dentist Stalsk CRM</span></v-toolbar-title-stub>
-    <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" backgroundcolor="" hidedetails="true" label="Поиск..." loaderheight="2" clearicon="$clear" flat="true" prependinnericon="mdi-magnify" soloinverted="true" type="text" class="hidden-sm-and-down"></v-text-field-stub>
-    <v-spacer-stub></v-spacer-stub>
-    <v-btn-stub tag="button" activeclass="" icon="true" type="button">
-      <v-icon-stub>mdi-logout</v-icon-stub>
-    </v-btn-stub>
-  </v-app-bar-stub>
+  <admin-header-stub></admin-header-stub>
   <v-content-stub tag="main">
     <nuxt-stub></nuxt-stub>
   </v-content-stub>
+  <notifications group="admin"></notifications>
 </v-app-stub>
 `;

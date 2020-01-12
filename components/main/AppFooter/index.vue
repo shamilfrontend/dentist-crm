@@ -1,20 +1,16 @@
 <template>
-  <div class="footer">
-    <div class="record-contacts">
-      <h2 class="record-contacts-title"><a href="#">Записаться на прием</a></h2>
+  <footer class="footer">
+    <div class="footer__left copyright">
+      <p class="copyright__text">
+        368105, Стальское, ул. улица Чкалова, д. 1
+      </p>
     </div>
-    <div class="contacts-footer wrapper">
-      <div class="footer-left-column">
-        <p class="left-column-text">
-          368109, Стальское, ул. Будет позже, д. пока нет
-        </p>
-      </div>
-      <div class="footer-right-column">
-        <a href="#" class="right-column-text">Контактная информация</a>
-        <a href="#" class="right-column-text">Правовая информация</a>
-      </div>
+    <div class="footer__right make-site">
+      <a href="http://alisultanov.ru/" target="_blank" class="make-site__link">
+        Разработка сайта alisultanov.ru
+      </a>
     </div>
-  </div>
+  </footer>
 </template>
 
 <script>
@@ -24,33 +20,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-$text-color: rgba(0, 0, 0, 0.63);
-
 .footer {
-  .record-contacts {
-    text-align: center;
-    font-size: 25px;
-    background-color: rgba(0, 4, 255, 0.65);
-    padding: 35px 0;
-  }
-  .record-contacts a {
-    color: #ffffff;
-  }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  line-height: 20px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  color: #000;
+}
 
-  .contacts-footer {
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    padding-top: 25px;
-
-    .left-column-text {
-      color: $text-color;
-    }
-
-    .right-column-text {
-      color: $text-color;
-      margin-left: 30px;
-    }
+.copyright {
+  &__text {
+    margin: 0;
   }
 }
 </style>
