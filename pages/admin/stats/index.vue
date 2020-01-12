@@ -12,12 +12,15 @@
           <div class="card">
             <div class="card__header">
               <h2 class="card__title">Количество клиентов</h2>
-              <v-radio-group v-model="selectedCustomerType" row>
-                <v-radio label="День" value="day" />
-                <v-radio label="Неделя" value="week" />
-                <v-radio label="Месяц" value="month" />
-                <v-radio label="Год" value="year" />
-              </v-radio-group>
+              <div class="card__select">
+                <v-select
+                  v-model="selectedCustomerType"
+                  :items="typesList"
+                  item-text="label"
+                  item-value="value"
+                  label="Выберите тип"
+                />
+              </div>
             </div>
 
             <bar-chart
@@ -52,12 +55,55 @@ export default {
   layout: 'admin',
 
   data: () => ({
-    selectedCustomerType: 'month',
+    selectedCustomerType: 'day',
+
+    typesList: [
+      {
+        label: 'Сегодня',
+        value: 'day'
+      },
+      {
+        label: 'Вчера',
+        value: 'yesterday'
+      },
+      {
+        label: 'Текущая неделя',
+        value: 'week'
+      },
+      {
+        label: 'Последние 7 дней',
+        value: 'days7'
+      },
+      {
+        label: 'Текущий месяц',
+        value: 'month'
+      },
+      {
+        label: 'Последние 30 дней',
+        value: 'days30'
+      },
+      {
+        label: 'Текущий дод',
+        value: 'year'
+      }
+    ],
 
     customer: {
       day: {
         chartData: {
           labels: ['Сегодня'],
+          datasets: [
+            {
+              backgroundColor: BACKGROUND_COLOR,
+              data: [getRandomArbitrary(1, 50)]
+            }
+          ]
+        },
+        options: CHART_OPTIONS
+      },
+      yesterday: {
+        chartData: {
+          labels: ['05.01.2020'],
           datasets: [
             {
               backgroundColor: BACKGROUND_COLOR,
@@ -95,7 +141,109 @@ export default {
         },
         options: CHART_OPTIONS
       },
+      days7: {
+        chartData: {
+          labels: [
+            'День 1',
+            'День 2',
+            'День 3',
+            'День 4',
+            'День 5',
+            'День 6',
+            'День 7'
+          ],
+          datasets: [
+            {
+              backgroundColor: BACKGROUND_COLOR,
+              data: [
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000)
+              ]
+            }
+          ]
+        },
+        options: CHART_OPTIONS
+      },
       month: {
+        chartData: {
+          labels: [
+            'День 1',
+            'День 2',
+            'День 3',
+            'День 4',
+            'День 5',
+            'День 6',
+            'День 7',
+            'День 8',
+            'День 9',
+            'День 10',
+            'День 11',
+            'День 12',
+            'День 13',
+            'День 14',
+            'День 15',
+            'День 16',
+            'День 17',
+            'День 18',
+            'День 19',
+            'День 20',
+            'День 21',
+            'День 22',
+            'День 23',
+            'День 24',
+            'День 25',
+            'День 26',
+            'День 27',
+            'День 28',
+            'День 29',
+            'День 30'
+          ],
+          datasets: [
+            {
+              backgroundColor: BACKGROUND_COLOR,
+              data: [
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000),
+                getRandomArbitrary(600, 1000)
+              ]
+            }
+          ]
+        },
+        options: CHART_OPTIONS
+      },
+      days30: {
         chartData: {
           labels: [
             'День 1',
@@ -231,6 +379,10 @@ export default {
     margin-top: 0;
     margin-bottom: 0;
     font-size: 26px;
+  }
+
+  &__select {
+    width: 320px;
   }
 }
 </style>

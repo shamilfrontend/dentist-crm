@@ -2,12 +2,12 @@
 
 exports[`AddCustomer should match snapshot 1`] = `
 <div>
-  <v-btn-stub color="pink" dark="true" tag="button" activeclass="" bottom="true" fixed="true" right="true" fab="true" type="button">
-    <v-icon-stub>mdi-plus</v-icon-stub>
+  <v-btn-stub color="primary" tag="button" activeclass="" type="button" class="mb-5">
+    Добавить клиента
   </v-btn-stub>
   <v-dialog-stub opendelay="0" closedelay="0" contentclass="" maxwidth="none" origin="center center" retainfocus="true" transition="dialog-transition" width="420px">
     <v-card-stub loaderheight="4" tag="div">
-      <v-card-title-stub class="grey darken-2">
+      <v-card-title-stub class="blue darken-3 title">
         Создать клиента
       </v-card-title-stub>
       <v-container-stub tag="div">
@@ -20,16 +20,13 @@ exports[`AddCustomer should match snapshot 1`] = `
           </v-col-stub>
         </v-row-stub>
       </v-container-stub>
-      <v-card-actions-stub>
-        <v-btn-stub color="error" tag="button" activeclass="" text="true" type="button">Отмена</v-btn-stub>
-        <v-btn-stub color="primary" tag="button" activeclass="" text="true" type="button">
+      <v-card-actions-stub class="button-group">
+        <v-btn-stub color="error" tag="button" activeclass="" type="button">Закрыть</v-btn-stub>
+        <v-btn-stub color="primary" tag="button" activeclass="" type="button">
           Добавить
         </v-btn-stub>
       </v-card-actions-stub>
     </v-card-stub>
   </v-dialog-stub>
-  <v-snackbar-stub top="true" right="true" timeout="3000">
-    Клиент успешно добавлен
-  </v-snackbar-stub>
 </div>
 `;
