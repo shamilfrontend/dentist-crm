@@ -14,16 +14,14 @@
           class="faq-item"
         >
           <v-expansion-panel-header class="faq-item__text">
-            {{ item.text }}
+            <div>
+              <div class="faq-item__name">{{ item.name }}</div>
+              {{ item.text }}
+            </div>
           </v-expansion-panel-header>
           <v-expansion-panel-content class="faq-item__answer">
-            {{ item.answer }}
-          </v-expansion-panel-content>
-          <v-expansion-panel-content class="faq-item__name">
-            {{ item.name }}
-          </v-expansion-panel-content>
-          <v-expansion-panel-content class="faq-item__email">
-            <a href="/">{{ item.userEmail }}</a>
+            <div class="faq-item__answer">{{ item.answer }}</div>
+            <div class="faq-item__email">{{ item.userEmail }}</div>
           </v-expansion-panel-content>
         </v-expansion-panel>
       </v-expansion-panels>
@@ -157,18 +155,20 @@ export default {
     font-size: 30px;
   }
 }
+
 .button-group {
   justify-content: center;
   padding: 0 10px 20px;
 }
+
 .faq-item {
-  margin-bottom: 5px;
+  margin-bottom: 20px;
   border: 1px solid #00b0eb;
 
   &__name {
     font-size: 24px;
     color: #0057b1;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
   }
 
   &__text {
