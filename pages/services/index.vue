@@ -1,12 +1,61 @@
 <template>
-  <div>
-    <h1>Услуги и цены</h1>
+  <div class="services-page">
+    <h1 class="services-page__title">Услуги и цены</h1>
+    <v-row justify="center">
+      <v-expansion-panels accordion>
+        <v-expansion-panel
+          v-for="item in servicesList"
+          :key="item._id"
+          class="services-item"
+        >
+          <v-expansion-panel-content class="services-item__name">
+            {{ item.name }}
+          </v-expansion-panel-content>
+
+          <v-expansion-panel-header class="services-item__text">
+            <a href="#">{{ item.text }}</a>
+          </v-expansion-panel-header>
+        </v-expansion-panel>
+      </v-expansion-panels>
+    </v-row>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'ServicesPage'
+  name: 'ServicesPage',
+
+  data: () => ({
+    dialog: false,
+    formData: {
+      name: '',
+      text: ''
+    },
+
+    servicesList: [
+      {
+        _id: 0,
+        name: 'Терапевтическая стоматология',
+        text:
+          'Терапевтическая стоматология Эндодонтия - лечение каналов Лечение кист зубов Лечение кариеса'
+      },
+      {
+        _id: 1,
+        name: '',
+        text: ''
+      },
+      {
+        _id: 2,
+        name: '',
+        text: ''
+      },
+      {
+        _id: 3,
+        name: '',
+        text: ''
+      }
+    ]
+  })
 }
 </script>
 
