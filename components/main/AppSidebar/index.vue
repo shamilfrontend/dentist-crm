@@ -77,6 +77,10 @@ export default {
         link: '/reviews'
       },
       {
+        text: 'Вопрос - ответ',
+        link: '/faq'
+      },
+      {
         text: 'Блог',
         link: '/blog'
       },
