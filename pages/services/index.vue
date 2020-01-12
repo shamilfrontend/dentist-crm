@@ -8,13 +8,13 @@
           :key="item._id"
           class="services-item"
         >
-          <v-expansion-panel-content class="services-item__name">
+          <v-expansion-panel-header class="services-item__name">
             {{ item.name }}
-          </v-expansion-panel-content>
-
-          <v-expansion-panel-header class="services-item__text">
-            <a href="#">{{ item.text }}</a>
           </v-expansion-panel-header>
+
+          <v-expansion-panel-content class="services-item__text">
+            {{ item.text }}
+          </v-expansion-panel-content>
         </v-expansion-panel>
       </v-expansion-panels>
     </v-row>
@@ -41,18 +41,20 @@ export default {
       },
       {
         _id: 1,
-        name: '',
-        text: ''
+        name: 'Хирургическая стоматология',
+        text:
+          'Имплантация зубов Синуслифтинг Остеопластика Удаление зубов без боли'
       },
       {
         _id: 2,
-        name: '',
-        text: ''
+        name: 'Ортопедическая стоматология',
+        text: 'Протезирование зубов Виниры'
       },
       {
         _id: 3,
-        name: '',
-        text: ''
+        name: 'Гигиеническая стоматология',
+        text:
+          'Лечение флюороза зубов Профессиональная гигиена полости рта Отбеливание зубов ZOOM 4'
       }
     ]
   })
