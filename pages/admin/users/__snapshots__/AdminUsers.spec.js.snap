@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AdminUsers should match snapshot 1`] = `
+<div class="admin-page">
+  <v-container-stub tag="div" fluid="true">
+    <v-row-stub tag="div">
+      <v-col-stub tag="div">
+        <h1 class="admin-page__title">Сотрудники</h1>
+      </v-col-stub>
+    </v-row-stub>
+    <v-row-stub tag="div">
+      <v-col-stub tag="div">
+        <add-user-stub></add-user-stub>
+        <p>Список сотрудников пуст</p>
+      </v-col-stub>
+    </v-row-stub>
+  </v-container-stub>
+</div>
+`;

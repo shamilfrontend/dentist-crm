@@ -30,9 +30,6 @@
                   required
                 />
               </v-col>
-              <v-col cols="12">
-                <pre>{{ formData }}</pre>
-              </v-col>
             </v-row>
           </v-container>
         </v-card-text>
