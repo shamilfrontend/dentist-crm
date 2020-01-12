@@ -8,6 +8,110 @@ exports[`AdminSchedule should match snapshot 1`] = `
         <h1 class="admin-page__title">Расписание</h1>
       </v-col>
     </v-row>
+    <v-row>
+      <v-col>
+        <v-btn>Добавить запись</v-btn>
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col><pre>3252px</pre>
+        <div class="timetable">
+          <div class="timetable__current-time" style="top: 3252px;"></div>
+          <div class="timetable__col timetable__col_first">
+            <div class="timetable__title">Время</div>
+            <div class="hour">
+              <div class="hour__item"><span class="hour__text">08:00</span></div>
+              <div class="hour__item"><span class="hour__text">09:00</span></div>
+              <div class="hour__item"><span class="hour__text">10:00</span></div>
+              <div class="hour__item"><span class="hour__text">11:00</span></div>
+              <div class="hour__item"><span class="hour__text">12:00</span></div>
+              <div class="hour__item"><span class="hour__text">13:00</span></div>
+              <div class="hour__item"><span class="hour__text">14:00</span></div>
+              <div class="hour__item"><span class="hour__text">15:00</span></div>
+              <div class="hour__item"><span class="hour__text">16:00</span></div>
+              <div class="hour__item"><span class="hour__text">17:00</span></div>
+              <div class="hour__item"><span class="hour__text">18:00</span></div>
+              <div class="hour__item"><span class="hour__text">19:00</span></div>
+              <div class="hour__item"><span class="hour__text">20:00</span></div>
+            </div>
+          </div>
+          <div class="timetable__col">
+            <div class="timetable__title">2020-01-13T00:00:00Z</div>
+            <div class="clients">
+              <div class="clients__item clients__item_pending" style="height: 120px; top: 0px;">
+                <div>Муса Омаров</div>
+                <div>30 Минут</div>
+                <div class="clients__start-time">
+                  Время начала 8
+                </div>
+                <div>
+                  <v-btn color="error" small="">
+                    Отклонить
+                  </v-btn>
+                  <v-btn color="success" small="">
+                    Подтвердить
+                  </v-btn>
+                </div>
+              </div>
+              <div class="clients__item clients__item_confirmed" style="height: 300px; top: 360px;">
+                <div>Имя клиента</div>
+                <div>75 Минут</div>
+                <div class="clients__start-time">
+                  Время начала 9.5
+                </div>
+                <!---->
+              </div>
+              <div class="clients__item clients__item_confirmed" style="height: 240px; top: 720px;">
+                <div>Шамиль Алисултанов</div>
+                <div>60 Минут</div>
+                <div class="clients__start-time">
+                  Время начала 11
+                </div>
+                <!---->
+              </div>
+              <div class="clients__item clients__item_pending" style="height: 360px; top: 960px;">
+                <div>Магомед Уллубиев</div>
+                <div>90 Минут</div>
+                <div class="clients__start-time">
+                  Время начала 12
+                </div>
+                <div>
+                  <v-btn color="error" small="">
+                    Отклонить
+                  </v-btn>
+                  <v-btn color="success" small="">
+                    Подтвердить
+                  </v-btn>
+                </div>
+              </div>
+              <div class="clients__item clients__item_pending" style="height: 120px; top: 1380px;">
+                <div>Махмуд Абасов</div>
+                <div>30 Минут</div>
+                <div class="clients__start-time">
+                  Время начала 13.75
+                </div>
+                <div>
+                  <v-btn color="error" small="">
+                    Отклонить
+                  </v-btn>
+                  <v-btn color="success" small="">
+                    Подтвердить
+                  </v-btn>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timetable__col">
+            <div class="timetable__title">2020-01-14T00:00:00Z</div>
+            <div class="clients"></div>
+          </div>
+          <div class="timetable__col">
+            <div class="timetable__title">2020-01-15T00:00:00Z</div>
+            <div class="clients"></div>
+          </div>
+        </div>
+      </v-col>
+    </v-row>
   </v-container>
 </div>
 `;

@@ -9,58 +9,56 @@ exports[`FaqPage should match snapshot 1`] = `
     </v-btn-stub>
   </div>
   <div class="faq-page__content">
-    <v-row-stub tag="div" justify="center">
-      <v-expansion-panels-stub activeclass="v-item--active" accordion="true">
-        <v-expansion-panel-stub class="faq-item">
-          <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+    <v-expansion-panels-stub activeclass="v-item--active" accordion="true">
+      <v-expansion-panel-stub class="faq-item">
+        <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          <div>
+            <div class="faq-item__name">Магомед</div>
             Здравствуйте, уважаемые доктора! Обратилась в одну из клиник Москвы для постановки имплантов на нижнюю челюсть (на обе стороны, не на передние зубы!) Врач направил к ортодонту для решения установки брекетов на обе челюсти (на нижней есть 2 больших щели между зубами, расположенных симметрично, далее по 1-му зубу и ряд заканчивается, но я к ним привыкла и не испытываю неудобств), врач говорит, это нужно для правильной постановки и долгого служения имплантов. У меня правильный прикус, зубы ровные, дикция хорошая. Это решение у меня вызывает недоумение: так уж нужны брекеты в моем случае? Это дополнительные расходы, решение основного вопроса отодвигается на 8 месяцев, потом, как говорится, начинай сначала). Очень хотела бы услышать Ваше мнение. Спасибо.
-          </v-expansion-panel-header-stub>
-          <v-expansion-panel-content-stub class="faq-item__answer">
-            Здравствуйте, Магомед. Сложно сказать, почему Вам посоветовали ортодонта. Как правило, некоторые коррекции зубного ряда происходят на этапе установки имплантатов и дальнейшем протезировании. Предлагаем Вам обратиться на консультацию к нам для осмотра и составления плана лечения для Вашего случая.
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__name">
-            Магомед
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__email"><a href="/">maga@mail.ru</a></v-expansion-panel-content-stub>
-        </v-expansion-panel-stub>
-        <v-expansion-panel-stub class="faq-item">
-          <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          </div>
+        </v-expansion-panel-header-stub>
+        <v-expansion-panel-content-stub class="faq-item__answer">
+          <div class="faq-item__answer">Здравствуйте, Магомед. Сложно сказать, почему Вам посоветовали ортодонта. Как правило, некоторые коррекции зубного ряда происходят на этапе установки имплантатов и дальнейшем протезировании. Предлагаем Вам обратиться на консультацию к нам для осмотра и составления плана лечения для Вашего случая.</div>
+          <div class="faq-item__email">maga@mail.ru</div>
+        </v-expansion-panel-content-stub>
+      </v-expansion-panel-stub>
+      <v-expansion-panel-stub class="faq-item">
+        <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          <div>
+            <div class="faq-item__name">Ахмед</div>
             Уважаемые врачи, скажите, пожалуйста, является ли ревматоидный артрит и, как следствие, остеопороз противопоказаниями для имплантации зубов? От остеопороза принимаю только Кальций D3 Никомед. Благодарю за ответ.
-          </v-expansion-panel-header-stub>
-          <v-expansion-panel-content-stub class="faq-item__answer">
-            Здравствуйте, Ахмед. Указанные Вами заболевания сами по себе не являются абсолютными противопоказаниями для имплантации. Решающим аргументом будет результат компьютерной томографии и текущее состояние костной ткани. Возможно, что при подготовке к имплантации на некоторое время необходимо будет отменить или изменить прием препаратов, но для точного ответа Вам необходима консультация стоматолога и проведение компьютерной томографии.
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__name">
-            Ахмед
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__email"><a href="/">ahma@mail.ru</a></v-expansion-panel-content-stub>
-        </v-expansion-panel-stub>
-        <v-expansion-panel-stub class="faq-item">
-          <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          </div>
+        </v-expansion-panel-header-stub>
+        <v-expansion-panel-content-stub class="faq-item__answer">
+          <div class="faq-item__answer">Здравствуйте, Ахмед. Указанные Вами заболевания сами по себе не являются абсолютными противопоказаниями для имплантации. Решающим аргументом будет результат компьютерной томографии и текущее состояние костной ткани. Возможно, что при подготовке к имплантации на некоторое время необходимо будет отменить или изменить прием препаратов, но для точного ответа Вам необходима консультация стоматолога и проведение компьютерной томографии.</div>
+          <div class="faq-item__email">ahma@mail.ru</div>
+        </v-expansion-panel-content-stub>
+      </v-expansion-panel-stub>
+      <v-expansion-panel-stub class="faq-item">
+        <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          <div>
+            <div class="faq-item__name">Арсен</div>
             Добрый вечер! Вчера я была на приеме у стоматолога. Доктор сказал, что у меня пульпит, просверлил, положил лекарство и поставил временную пломбу. Через 5 дней нужно будет убрать лекарство, а затем удалять нервы, пломбировать каналы и ставить постоянную пломбу. Сегодня боль стала невыносимой, даже обезболивающее не помогло. До посещения врача зуб меня так сильно не беспокоил. Что делать? Обратиться к врачу с острой болью или терпеть 5 дней?
-          </v-expansion-panel-header-stub>
-          <v-expansion-panel-content-stub class="faq-item__answer">
-            Здравствуйте! В данном случае советую Вам снова обратиться к стоматологу, а не терпеть 5 дней.
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__name">
-            Арсен
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__email"><a href="/">arseniy@mail.ru</a></v-expansion-panel-content-stub>
-        </v-expansion-panel-stub>
-        <v-expansion-panel-stub class="faq-item">
-          <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          </div>
+        </v-expansion-panel-header-stub>
+        <v-expansion-panel-content-stub class="faq-item__answer">
+          <div class="faq-item__answer">Здравствуйте! В данном случае советую Вам снова обратиться к стоматологу, а не терпеть 5 дней.</div>
+          <div class="faq-item__email">arseniy@mail.ru</div>
+        </v-expansion-panel-content-stub>
+      </v-expansion-panel-stub>
+      <v-expansion-panel-stub class="faq-item">
+        <v-expansion-panel-header-stub expandicon="$expand" class="faq-item__text">
+          <div>
+            <div class="faq-item__name">Патимат</div>
             Добрый день! Мужу 36 лет. Врачи поставили диагноз пародонтоз. На верхней челюсти зубы отсутствуют полностью. По снимкам врачи говорят, что надкостницы практически не осталось, и имплантация в неё не возможна. Подскажите, пожалуйста, в таком случае есть какие-то варианты протезирования, кроме съемных протезов?
-          </v-expansion-panel-header-stub>
-          <v-expansion-panel-content-stub class="faq-item__answer">
-            Здравствуйте! Да, в таком случае восстановление жевательной функции тоже возможно, и мы часто в своей практике сталкиваемся с подобными случаями. Рекомендуем Вам прийти на консультацию для осмотра врача, проведения исследования и составления подробного плана лечения, но предварительно могу сказать, что, скорее всего, понадобится остеопластика (наращивание костной ткани) на верхней челюсти, имплантация зубов, а далее протезирование на имплантатах или коронками, или условно-съемной конструкцией. Чтобы точно оценить состояние полости рта и разработать эффективный и результативный план лечения, Вам необходимо будет обратиться к специалисту.
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__name">
-            Патимат
-          </v-expansion-panel-content-stub>
-          <v-expansion-panel-content-stub class="faq-item__email"><a href="/">patya@mail.ru</a></v-expansion-panel-content-stub>
-        </v-expansion-panel-stub>
-      </v-expansion-panels-stub>
-    </v-row-stub>
+          </div>
+        </v-expansion-panel-header-stub>
+        <v-expansion-panel-content-stub class="faq-item__answer">
+          <div class="faq-item__answer">Здравствуйте! Да, в таком случае восстановление жевательной функции тоже возможно, и мы часто в своей практике сталкиваемся с подобными случаями. Рекомендуем Вам прийти на консультацию для осмотра врача, проведения исследования и составления подробного плана лечения, но предварительно могу сказать, что, скорее всего, понадобится остеопластика (наращивание костной ткани) на верхней челюсти, имплантация зубов, а далее протезирование на имплантатах или коронками, или условно-съемной конструкцией. Чтобы точно оценить состояние полости рта и разработать эффективный и результативный план лечения, Вам необходимо будет обратиться к специалисту.</div>
+          <div class="faq-item__email">patya@mail.ru</div>
+        </v-expansion-panel-content-stub>
+      </v-expansion-panel-stub>
+    </v-expansion-panels-stub>
   </div>
   <v-dialog-stub opendelay="0" closedelay="0" contentclass="" maxwidth="800px" origin="center center" persistent="true" retainfocus="true" transition="dialog-transition" width="auto">
     <v-card-stub loaderheight="4" tag="div">
@@ -68,14 +66,14 @@ exports[`FaqPage should match snapshot 1`] = `
       <v-card-text-stub>
         <v-container-stub tag="div">
           <v-row-stub tag="div">
-            <v-col-stub cols="12" tag="div">
-              <v-textarea-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" label="Ваш вопрос" loaderheight="2" clearicon="$clear" type="text" rowheight="24" rows="10" required=""></v-textarea-stub>
-            </v-col-stub>
             <v-col-stub cols="6" tag="div">
               <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" label="Ваше имя" loaderheight="2" clearicon="$clear" type="text" required=""></v-text-field-stub>
             </v-col-stub>
             <v-col-stub cols="6" tag="div">
-              <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" label="@mail" loaderheight="2" clearicon="$clear" type="text" required=""></v-text-field-stub>
+              <v-text-field-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" label="Email" loaderheight="2" clearicon="$clear" type="text" required=""></v-text-field-stub>
+            </v-col-stub>
+            <v-col-stub cols="12" tag="div">
+              <v-textarea-stub errorcount="1" errormessages="" messages="" rules="" successmessages="" value="" backgroundcolor="" label="Ваш вопрос" loaderheight="2" clearicon="$clear" type="text" rowheight="24" rows="10" required=""></v-textarea-stub>
             </v-col-stub>
           </v-row-stub>
         </v-container-stub>
