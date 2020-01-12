@@ -46,7 +46,7 @@
               <v-col cols="6">
                 <v-text-field
                   v-model="formData.userEmail"
-                  label="@mail"
+                  label="Email"
                   required
                 />
               </v-col>
@@ -134,7 +134,7 @@ export default {
       this.$notify({
         group: 'admin',
         type: 'success',
-        text: 'Вопрос отправлен'
+        text: 'Вопрос успешно отправлен, мы скоро дадим на него ответ'
       })
 
       this.dialog = false
