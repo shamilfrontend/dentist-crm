@@ -6,6 +6,44 @@
           <h1 class="admin-page__title">Услуги и цены</h1>
         </v-col>
       </v-row>
+      <div class="services-btn">
+        <v-btn @click="dialog = true" color="primary">
+          Добавить услугу
+        </v-btn>
+      </div>
+      <v-dialog v-model="dialog" persistent max-width="1000px">
+        <v-card>
+          <v-card-title>
+            <span class="headline">Услуги и цены</span>
+          </v-card-title>
+          <v-card-text>
+            <v-container>
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field
+                    v-model="formData.name"
+                    label="Выбор области"
+                    required
+                  />
+                </v-col>
+                <v-col cols="12">
+                  <v-text-field
+                    v-model="formData.text"
+                    label="Услуги"
+                    required
+                  />
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-card-text>
+          <v-card-actions class="button-group">
+            <v-btn @click="dialog = false" color="error">Отмена</v-btn>
+            <v-btn @click="handleSendBtnClick" color="primary">
+              Добавить услугу
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
       <div class="admin-page__content">
         <v-expansion-panels accordion>
           <v-expansion-panel
@@ -65,14 +103,30 @@ export default {
           'Лечение флюороза зубов Профессиональная гигиена полости рта Отбеливание зубов ZOOM 4'
       }
     ]
-  })
+  }),
+  methods: {
+    handleSendBtnClick() {
+      this.servicesList.push({
+        _id: Date.now(),
+        name: this.formData.name,
+        text: this.formData.text
+      })
+
+      this.$notify({
+        group: 'admin',
+        type: 'success',
+        text: 'Услуга успешно добавлена'
+      })
+
+      this.dialog = false
+    }
+  }
 }
 </script>
 
 <style scoped lang="scss">
 .admin-page {
   &__title {
-    margin-bottom: 30px;
     padding: 16px 0;
     font-size: 30px;
   }
@@ -92,5 +146,14 @@ export default {
       color: #454545;
     }
   }
+
+  .services-btn {
+    margin-bottom: 20px;
+  }
+}
+
+.button-group {
+  justify-content: center;
+  padding: 0 10px 20px;
 }
 </style>
