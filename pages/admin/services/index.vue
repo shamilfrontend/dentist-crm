@@ -6,11 +6,13 @@
           <h1 class="admin-page__title">Услуги и цены</h1>
         </v-col>
       </v-row>
+
       <div class="services-btn">
         <v-btn @click="dialog = true" color="primary">
           Добавить услугу
         </v-btn>
       </div>
+
       <v-dialog v-model="dialog" persistent max-width="1000px">
         <v-card>
           <v-card-title>
@@ -22,14 +24,14 @@
                 <v-col cols="12">
                   <v-text-field
                     v-model="formData.name"
-                    label="Выбор области"
+                    label="Введите заголовок услуги"
                     required
                   />
                 </v-col>
                 <v-col cols="12">
                   <v-text-field
                     v-model="formData.text"
-                    label="Услуги"
+                    label="Введите текст услуги"
                     required
                   />
                 </v-col>
@@ -44,6 +46,7 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
+
       <div class="admin-page__content">
         <v-expansion-panels accordion>
           <v-expansion-panel
@@ -57,6 +60,16 @@
 
             <v-expansion-panel-content class="admin-item__text">
               {{ item.text }}
+              <!-- Нужны кнопки изменения и удаления -->
+              <v-card-actions class="button-control">
+                <v-btn @click="handleChangeBtnClick" color="primary">
+                  Изменить
+                </v-btn>
+                <v-btn @click="handleDeleteBtnClick" color="error">
+                  Удалить
+                </v-btn>
+              </v-card-actions>
+              <v-switch :value="true">Показать/Скрыть</v-switch>
             </v-expansion-panel-content>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -104,6 +117,7 @@ export default {
       }
     ]
   }),
+
   methods: {
     handleSendBtnClick() {
       this.servicesList.push({
@@ -119,37 +133,61 @@ export default {
       })
 
       this.dialog = false
+    },
+
+    handleChangeBtnClick() {
+      this.servicesList.push({
+        name: this.formData.name,
+        text: this.formData.text
+      })
+
+      this.$notify({
+        group: 'admin',
+        type: 'success',
+        text: 'Услуга изменена'
+      })
+    },
+
+    handleDeleteBtnClick() {
+      this.servicesList.push({
+        name: this.formData.name,
+        text: this.formData.text
+      })
+
+      this.$notify({
+        group: 'admin',
+        type: 'success',
+        text: 'Услуга удалена'
+      })
     }
   }
 }
 </script>
 
 <style scoped lang="scss">
-.admin-page {
-  &__title {
-    padding: 16px 0;
-    font-size: 30px;
+.admin-item {
+  margin-bottom: 20px;
+  border: 1px solid #00b0eb;
+
+  &__name {
+    font-size: 24px;
+    color: #0057b1;
+    margin-bottom: 5px;
   }
-  .admin-item {
-    margin-bottom: 20px;
-    border: 1px solid #00b0eb;
 
-    &__name {
-      font-size: 24px;
-      color: #0057b1;
-      margin-bottom: 5px;
-    }
+  &__text {
+    font-size: 15px;
+    line-height: 25px;
+    color: #454545;
 
-    &__text {
-      font-size: 15px;
-      line-height: 25px;
-      color: #454545;
+    .button-control {
+      padding: 20px 0 0;
     }
   }
+}
 
-  .services-btn {
-    margin-bottom: 20px;
-  }
+.services-btn {
+  margin-bottom: 20px;
 }
 
 .button-group {
