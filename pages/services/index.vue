@@ -1,23 +1,21 @@
 <template>
   <div class="services-page">
     <h1 class="services-page__title">Услуги и цены</h1>
-    <v-row justify="center">
-      <v-expansion-panels accordion>
-        <v-expansion-panel
-          v-for="item in servicesList"
-          :key="item._id"
-          class="services-item"
-        >
-          <v-expansion-panel-header class="services-item__name">
-            {{ item.name }}
-          </v-expansion-panel-header>
+    <v-expansion-panels accordion>
+      <v-expansion-panel
+        v-for="item in servicesList"
+        :key="item._id"
+        class="services-item"
+      >
+        <v-expansion-panel-header class="services-item__name">
+          {{ item.name }}
+        </v-expansion-panel-header>
 
-          <v-expansion-panel-content class="services-item__text">
-            {{ item.text }}
-          </v-expansion-panel-content>
-        </v-expansion-panel>
-      </v-expansion-panels>
-    </v-row>
+        <v-expansion-panel-content class="services-item__text">
+          {{ item.text }}
+        </v-expansion-panel-content>
+      </v-expansion-panel>
+    </v-expansion-panels>
   </div>
 </template>
 
