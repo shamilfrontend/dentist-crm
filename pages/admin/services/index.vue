@@ -60,7 +60,6 @@
 
             <v-expansion-panel-content class="admin-item__text">
               {{ item.text }}
-              <!-- Нужны кнопки изменения и удаления -->
               <v-card-actions class="button-control">
                 <v-btn @click="handleChangeBtnClick" color="primary">
                   Изменить
@@ -136,11 +135,6 @@ export default {
     },
 
     handleChangeBtnClick() {
-      this.servicesList.push({
-        name: this.formData.name,
-        text: this.formData.text
-      })
-
       this.$notify({
         group: 'admin',
         type: 'success',
@@ -149,11 +143,6 @@ export default {
     },
 
     handleDeleteBtnClick() {
-      this.servicesList.push({
-        name: this.formData.name,
-        text: this.formData.text
-      })
-
       this.$notify({
         group: 'admin',
         type: 'success',
