@@ -24,7 +24,7 @@
           </v-row>
         </v-container>
         <v-card-actions class="button-group">
-          <v-btn @click="isDialogShown = false" color="error">Закрыть</v-btn>
+          <v-btn @click="isDialogShown = false" color="error">Отмена</v-btn>
           <v-btn
             @click="handleAddCustomerClick"
             :loading="isLoading"

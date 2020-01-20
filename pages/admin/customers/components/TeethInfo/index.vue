@@ -138,16 +138,11 @@ export default {
   display: grid;
   grid-template-columns: repeat(16, 1fr);
   grid-row-gap: 10px;
-  margin-bottom: 10px;
   text-align: center;
 
   &__number {
     display: block;
     text-align: center;
-  }
-
-  &:last-of-type {
-    margin-bottom: 0;
   }
 }
 

@@ -15,7 +15,6 @@
 
       <v-row>
         <v-col>
-          <pre>{{ currentTopPosition }}</pre>
           <div class="timetable">
             <div
               :style="{ top: currentTopPosition }"
