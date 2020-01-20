@@ -41,6 +41,11 @@ export default {
         link: '/admin/stats'
       },
       {
+        icon: 'mdi-square-inc-cash',
+        text: 'Услуги и цены',
+        link: '/admin/services'
+      },
+      {
         icon: 'mdi-message',
         text: 'Отзывы',
         link: '/admin/reviews'
