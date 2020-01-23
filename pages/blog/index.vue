@@ -1,6 +1,6 @@
 <template>
   <div class="blog-page">
-    <h1>Блог</h1>
+    <h1 class="blog-page__title">Блог</h1>
 
     <div class="blog-page__content">
       <ul class="blog-list">

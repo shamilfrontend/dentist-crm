@@ -80,14 +80,13 @@ export default {
 <style scoped lang="scss">
 .contacts-page {
   &__content {
-    padding: 65px 65px 40px;
+    margin-bottom: 30px;
+    padding: 16px 0;
   }
 
   &__title {
-    line-height: 1em;
-    margin-top: 0;
-    font-size: 50px;
-    color: rgba(0, 0, 0, 0.8);
+    margin: 0;
+    font-size: 30px;
   }
 }
 
