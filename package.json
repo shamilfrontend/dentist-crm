@@ -13,7 +13,8 @@
     "test": "jest",
     "test:clear": "jest --clearCache",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage -u"
+    "test:coverage": "jest --coverage -u",
+    "heroku-postbuild": "npm run build"
   },
   "lint-staged": {
     "*.{js,vue}": "eslint"
