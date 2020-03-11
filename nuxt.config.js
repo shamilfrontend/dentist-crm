@@ -1,6 +1,8 @@
 const colors = require('vuetify/es5/util/colors').default
 
 module.exports = {
+  srcDir: 'client/',
+
   mode: 'universal',
 
   head: {
@@ -62,9 +64,11 @@ module.exports = {
 
   buildModules: ['@nuxtjs/eslint-module', '@nuxtjs/vuetify'],
 
-  modules: ['@nuxtjs/axios', '@nuxtjs/pwa'],
+  modules: ['@nuxtjs/axios', '@nuxtjs/pwa', '@nuxtjs/dotenv'],
 
-  axios: {},
+  axios: {
+    baseURL: process.env.BASE_URL || 'http://localhost:3000'
+  },
 
   vuetify: {
     customVariables: ['~/assets/variables.scss'],
